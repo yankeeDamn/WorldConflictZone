@@ -5,6 +5,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 
 // Party names (historical or short) mapped to present-day map shapes.
 const ALIASES = {
+  'Britain':'United Kingdom','Great Britain':'United Kingdom','UK':'United Kingdom',
   'United States':'United States of America','Russian Empire':'Russia','Soviet Union':'Russia','Soviet Russia':'Russia',
   'Bolsheviks':'Russia','Ottoman Empire':'Turkey','Turkish Nationalists':'Turkey','Qing China':'China','German Empire':'Germany',
   'Austria-Hungary':['Austria','Hungary'],'DR Congo':'Dem. Rep. Congo','Zaire':'Dem. Rep. Congo','South Sudan':'S. Sudan',
