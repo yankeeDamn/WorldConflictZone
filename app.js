@@ -68,19 +68,25 @@ function matches(c) {
          (!p || c.shapesA.has(p) || c.shapesB.has(p) || c.host === p);
 }
 
+function normalizePartyText(value) {
+  return String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
 function eventMatchesCountry(e, selectedCountry) {
   if (!selectedCountry) return true;
   const names = [selectedCountry, ...Object.keys(ALIASES).filter(k => [].concat(ALIASES[k]).includes(selectedCountry))];
-  const parties = `${e['Attacking state(s)'] || ''};${e['Target state / territory'] || ''}`;
+  const parties = ' ' + normalizePartyText(`${e['Attacking state(s)'] || ''};${e['Target state / territory'] || ''}`) + ' ';
   return names.some(name => {
-    const escaped = name.replace(/[.*+?^${}()|[\\]\\\\]/g, ch => '\\' + ch);
-    return new RegExp(`(^|[^A-Za-z])${escaped}(?=$|[^A-Za-z])`, 'i').test(parties);
+    const normalized = normalizePartyText(name);
+    return normalized && parties.includes(' ' + normalized + ' ');
   });
 }
 
 function sourceHost(raw) {
-  try { return new URL(raw).hostname.replace(/^www\\./, ''); }
-  catch { return ''; }
+  try {
+    const host = new URL(raw).hostname;
+    return host.startsWith('www.') ? host.slice(4) : host;
+  } catch { return ''; }
 }
 
 function yearEvents() {
