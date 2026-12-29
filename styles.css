@@ -41,3 +41,28 @@ a{color:#7cc0ff}
 .empty{color:var(--muted);padding:8px 0}
 footer{padding:12px 16px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
 @media(max-width:1000px){main{grid-template-columns:1fr}.mapCol{order:-1}#globe{height:52vh;min-height:320px}#details{order:-1;max-height:none}.list{max-height:none}.mapCol{order:-2}#histogram{height:36px;gap:0}}
+
+
+/* Companion Leaflet map: independent of the existing 3D globe and panels. */
+.leaflet-panel{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px}
+.leaflet-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.leaflet-heading h2{margin:2px 0 8px}.leaflet-heading span,.map-status{color:var(--muted);font-size:11px}
+.leaflet-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.leaflet-controls label{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted)}
+.leaflet-controls button{font-size:12px;padding:5px 8px}
+.leaflet-controls button.active{background:#75591d;border-color:var(--gold)}
+.radius-control input{width:95px;accent-color:var(--gold)}.radius-control output{min-width:44px}
+#atlasMap{height:440px;min-height:300px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#dce6ef}
+.map-status{margin:6px 0 0}.atlas-marker-wrap{background:transparent;border:0}
+.atlas-marker{display:block;width:13px;height:13px;border-radius:50%;background:#ffc34a;border:2px solid #fff;box-shadow:0 0 0 3px rgba(255,195,74,.22)}
+.atlas-popup{min-width:230px;color:#172235;font:12px/1.4 system-ui,sans-serif}
+.atlas-popup small{display:block;color:#5b6675;margin:3px 0 6px}.atlas-popup p{margin:4px 0 8px}
+.atlas-popup button{font:11px system-ui;padding:4px 6px;margin:2px;background:#eaf2fb;color:#172235;border:1px solid #9db2ca;border-radius:5px}
+.atlas-ground-arc{stroke-dasharray:8 7;animation:atlas-flow 1.3s linear infinite}
+.atlas-air-arc{stroke-dasharray:2 7;animation:atlas-pulse 1.2s ease-in-out infinite}
+@keyframes atlas-flow{to{stroke-dashoffset:-30}}
+@keyframes atlas-pulse{0%,100%{stroke-opacity:.35}50%{stroke-opacity:1}}
+#histogram button.range-selected{background:#ff8c45;outline:1px solid #ffe1b0}
+.atlas-drawing{cursor:crosshair}
+.leaflet-container{font-family:system-ui,sans-serif}
+@media(max-width:1000px){#atlasMap{height:360px;min-height:280px}.leaflet-panel{margin-bottom:10px}}
