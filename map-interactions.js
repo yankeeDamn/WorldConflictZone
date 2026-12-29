@@ -27,7 +27,7 @@
     }
   }).addTo(atlas);
   let heatOn = false, autoFocus = false, drawMode = '', dragStart = null, box = null, radius = null;
-  let radiusMeters = 250000, lastFocusYear = null, selectedCompare = [];
+  let radiusMeters = 250000, lastFocusYear = null, selectedCompare = [], areaFilter = null, timelineRange = null;
   const aliases = {
     'Britain':'United Kingdom','Great Britain':'United Kingdom','UK':'United Kingdom',
     'United States':'United States of America','Russian Empire':'Russia','Soviet Union':'Russia',
@@ -61,8 +61,9 @@
     const q = byId('search').value.trim().toLowerCase();
     const r = byId('region').value, t = byId('type').value, p = byId('country').value;
     const text = [c.name,c.type,c.region,c.why,c.outcome,...c.a,...c.b,...c.timeline.flat()].join(' ').toLowerCase();
-    return (!q || text.includes(q)) && (!r || c.region === r) && (!t || c.type === t) &&
-      (!p || c.shapesA.has(p) || c.shapesB.has(p) || c.host === p);
+    const yearMatch = timelineRange ? c.start <= timelineRange[1] && (c.end == null ? maxYear : c.end) >= timelineRange[0] : activeInYear(c);
+    return yearMatch && (!q || text.includes(q)) && (!r || c.region === r) && (!t || c.type === t) &&
+      (!p || c.shapesA.has(p) || c.shapesB.has(p) || c.host === p) && (!areaFilter || areaFilter(c));
   });
   const markerIcon = L.divIcon({ className:'atlas-marker-wrap', html:'<span class="atlas-marker"></span>', iconSize:[18,18], iconAnchor:[9,9] });
   function popup(c) {
@@ -138,6 +139,7 @@
     const hash='#'+params.toString();
     if (location.hash !== hash) history.replaceState(null,'',hash);
   }
+  window.syncAtlasHash = syncHash;
   function setDrawMode(mode) {
     drawMode=mode; mapHost.classList.toggle('atlas-drawing',!!mode);
     byId('atlasBox').classList.toggle('active',mode==='box');
@@ -163,22 +165,19 @@
     if (drawMode==='box' && box) {
       const bounds=box.getBounds();
       const hits=current().filter(c=>bounds.contains([c.lat,c.lng]));
+      areaFilter = c => bounds.contains([c.lat,c.lng]);
       byId('atlasAreaStatus').textContent=hits.length+' conflict(s) inside selected box';
-      filterToHits(hits);
+      refresh();
     }
     dragStart=null;
   });
   function applyAreaFilter(center,meters) {
-    const hits=current().filter(c=>atlas.distance(center,L.latLng(c.lat,c.lng))<=meters);
+    areaFilter = c => atlas.distance(center,L.latLng(c.lat,c.lng))<=meters;
+    const hits=current();
     byId('atlasAreaStatus').textContent=hits.length+' conflict(s) within '+Math.round(meters/1000)+' km';
-    filterToHits(hits);
+    refresh();
   }
-  function filterToHits(hits) {
-    if (!hits.length) return;
-    const ids=new Set(hits.map(c=>c.id));
-    clusters.eachLayer(m=>{ const id=Number((m.getPopup()?.getContent()||'').match(/data-id="(\d+)"/)?.[1]); if(!ids.has(id)) clusters.removeLayer(m); });
-    if (hits.length===1 && typeof select==='function') select(hits[0].id,true);
-  }
+  function filterToHits(hits) { if (hits.length===1 && typeof select==='function') select(hits[0].id,true); }
   mapHost.addEventListener('click',e=>{
     const b=e.target.closest('[data-atlas-action]');
     if(!b) return;
@@ -198,15 +197,15 @@
   byId('atlasAutoFocus').addEventListener('change',e=>{autoFocus=e.target.checked;lastFocusYear=null;refresh();});
   byId('atlasBox').addEventListener('click',()=>setDrawMode(drawMode==='box'?'':'box'));
   byId('atlasRadius').addEventListener('click',()=>setDrawMode(drawMode==='radius'?'':'radius'));
-  byId('atlasRadiusSize').addEventListener('input',e=>{radiusMeters=Number(e.target.value)*1000;if(radius)radius.setRadius(radiusMeters);});
-  byId('atlasClearArea').addEventListener('click',()=>{setDrawMode('');byId('atlasAreaStatus').textContent='No area filter active';refresh();});
-  ['year','search','region','type','country'].forEach(id=>byId(id).addEventListener(id==='year'?'input':'change',()=>{lastFocusYear=null;refresh();}));
+  byId('atlasRadiusSize').addEventListener('input',e=>{radiusMeters=Number(e.target.value)*1000;byId('atlasRadiusSize').nextElementSibling.textContent=e.target.value+' km';if(radius)radius.setRadius(radiusMeters);if(dragStart)applyAreaFilter(dragStart,radiusMeters);});
+  byId('atlasClearArea').addEventListener('click',()=>{setDrawMode('');areaFilter=null;timelineRange=null;byId('atlasAreaStatus').textContent='No area filter active';refresh();});
+  ['year','search','region','type','country'].forEach(id=>byId(id).addEventListener(id==='year'?'input':'change',()=>{if(id==='year')timelineRange=null;lastFocusYear=null;refresh();}));
   byId('histogram').addEventListener('pointerdown',e=>{
     if(e.target.tagName!=='BUTTON') return;
     const hist=byId('histogram'), startX=e.clientX, bars=[...hist.children], start=bars.indexOf(e.target);
     let end=start, selecting=true;
     const move=ev=>{const el=document.elementFromPoint(ev.clientX,ev.clientY);if(el&&el.parentElement===hist&&el.tagName==='BUTTON'){end=bars.indexOf(el);bars.forEach((b,i)=>b.classList.toggle('range-selected',i>=Math.min(start,end)&&i<=Math.max(start,end)));}};
-    const up=()=>{if(!selecting)return;selecting=false;window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);const lo=minYear+Math.min(start,end),hi=minYear+Math.max(start,end);byId('year').value=lo;state.year=lo;byId('atlasAreaStatus').textContent='Timeline range selected: '+lo+'–'+hi+' (showing from '+lo+')';if(typeof setYear==='function')setYear(lo);};
+    const up=()=>{if(!selecting)return;selecting=false;window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);const lo=minYear+Math.min(start,end),hi=minYear+Math.max(start,end);timelineRange=[lo,hi];byId('year').value=lo;state.year=lo;byId('atlasAreaStatus').textContent='Timeline range selected: '+lo+'–'+hi+' · map shows conflicts overlapping this range';if(typeof setYear==='function')setYear(lo);refresh();};
     window.addEventListener('pointermove',move);window.addEventListener('pointerup',up,{once:true});
   });
   window.addEventListener('hashchange',()=>{
