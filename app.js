@@ -68,11 +68,30 @@ function matches(c) {
          (!p || c.shapesA.has(p) || c.shapesB.has(p) || c.host === p);
 }
 
-function yearEvents() {
+function eventMatchesCountry(e, selectedCountry) {
+  if (!selectedCountry) return true;
+  const names = [selectedCountry, ...Object.keys(ALIASES).filter(k => [].concat(ALIASES[k]).includes(selectedCountry))];
+  const parties = `${e['Attacking state(s)'] || ''};${e['Target state / territory'] || ''}`;
+  return names.some(name => {
+    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\function yearEvents() {
   const q = $('search').value.trim().toLowerCase(), p = $('country').value;
   return EVENTS.filter(e => +e.Year === state.year && (!q || e.text.includes(q)) &&
     (!p || [p, ...Object.keys(ALIASES).filter(k => [].concat(ALIASES[k]).includes(p))]
       .some(n => (e['Attacking state(s)'] + ' ' + e['Target state / territory']).includes(n))));
+}
+');
+    return new RegExp(`(^|[^A-Za-z])${escaped}(?=$|[^A-Za-z])`, 'i').test(parties);
+  });
+}
+
+function sourceHost(raw) {
+  try { return new URL(raw).hostname.replace(/^www\\./, ''); }
+  catch { return ''; }
+}
+
+function yearEvents() {
+  const q = $('search').value.trim().toLowerCase(), p = $('country').value;
+  return EVENTS.filter(e => Number(e.Year) === state.year && (!q || e.text.includes(q)) && eventMatchesCountry(e, p));
 }
 
 function render() {
@@ -85,7 +104,8 @@ function render() {
   $('yearLabel').textContent = y;
   document.querySelectorAll('.y').forEach(el => el.textContent = y);
   const started = list.filter(c => c.start === y).length, ended = list.filter(c => c.end === y).length;
-  $('summary').textContent = `${list.length} active · ${started} began · ${ended} ended`;
+  const ev = yearEvents();
+  $('summary').textContent = `${list.length} active conflicts · ${started} began · ${ended} ended · ${ev.length} recorded operations`;
 
   $('conflictList').innerHTML = list.map(c => {
     const now = inYear(c, y);
@@ -95,13 +115,18 @@ function render() {
       ${now.length ? `<span class="now">${esc(now.map(n => n[1]).join(' · '))}</span>` : ''}</button>`;
   }).join('') || '<p class="empty">No conflicts match. Try another year or reset the filters.</p>';
 
-  const ev = yearEvents();
-  $('eventList').innerHTML = ev.map(e => `<div class="card">
-      <strong>${esc(e['Event / operation'])}</strong><small>${esc(e['Date / period'])} · ${esc(e['Type of action'])}</small>
-      <small>${esc(e['Attacking state(s)'])} → ${esc(e['Target state / territory'])}</small>
+  $('eventList').innerHTML = ev.map(e => {
+    const source = /^https:\/\//i.test(e['Source URL'] || '') ? e['Source URL'] : '';
+    const host = sourceHost(source);
+    return `<article class="card event-card">
+      <strong>${esc(e['Event / operation'])}</strong>
+      <small><b>Event date / period:</b> ${esc(e['Date / period'])} · <b>Indexed year:</b> ${esc(e.Year)} · ${esc(e['Type of action'])}</small>
+      <small><b>Initiating force(s):</b> ${esc(e['Attacking state(s)'])}</small>
+      <small><b>Target:</b> ${esc(e['Target state / territory'])}</small>
       <small>${esc(e['Context / caveat'])}</small>
-      ${/^https:\/\//.test(e['Source URL']) ? `<a href="${esc(e['Source URL'])}" target="_blank" rel="noopener noreferrer">Source ↗</a>` : ''}</div>`
-  ).join('') || '<p class="empty">No separate incident recorded for this year.</p>';
+      ${source ? `<p class="source-detail"><b>Source:</b> <a href="${esc(source)}" target="_blank" rel="noopener noreferrer">${esc(host || 'Open reference')} ↗</a></p>` : '<p class="source-detail">Source URL missing — needs review.</p>'}
+    </article>`;
+  }).join('') || '<p class="empty">No separate incident recorded for this year. This means no matching incident is currently indexed, not that no military action occurred.</p>';
 
   const counts = [...$('histogram').children];
   const data = counts.map((_, i) => CONFLICTS.filter(c => active(c, MIN + i) && matches(c)).length);
