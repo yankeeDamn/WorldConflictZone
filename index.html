@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>World Conflict Atlas 1900–2026</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -40,6 +43,20 @@
   <section class="mapCol">
     <div id="globe"></div>
     <p class="legend"><i class="a"></i>Side A <i class="b"></i>Side B <i class="m"></i>Where it was fought · Borders are present-day</p>
+    <section class="leaflet-panel" aria-label="Interactive conflict map">
+      <div class="leaflet-heading"><h2>Interactive conflict map</h2><span>Synced to selected year and filters</span></div>
+      <div class="leaflet-controls">
+        <label><input id="atlasHeat" type="checkbox"> Heatmap</label>
+        <label><input id="atlasAutoFocus" type="checkbox"> Auto-focus during playback</label>
+        <button id="atlasBox" type="button">Draw box filter</button>
+        <button id="atlasRadius" type="button">Radius filter</button>
+        <label class="radius-control">Radius <input id="atlasRadiusSize" type="range" min="50" max="1500" step="50" value="250"><output>250 km</output></label>
+        <button id="atlasClearArea" type="button">Clear area</button>
+      </div>
+      <div id="atlasMap" role="application" aria-label="Map of conflict locations"></div>
+      <p id="atlasAreaStatus" class="map-status" aria-live="polite">No area filter active</p>
+      <p id="atlasCompareStatus" class="map-status" aria-live="polite">Use + Compare in a marker popup to build a comparison list.</p>
+    </section>
   </section>
   <aside id="details" aria-live="polite"></aside>
 </main>
@@ -47,8 +64,12 @@
 <footer>Educational reference, not exhaustive. Summaries of causes are short and often disputed; verify with the linked reading before citing. Listing a side does not assign legal responsibility.</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
 <script src="data/countries.js"></script>
 <script src="data/data.js"></script>
 <script src="app.js"></script>
+<script src="map-interactions.js"></script>
 </body>
 </html>
