@@ -73,13 +73,7 @@ function eventMatchesCountry(e, selectedCountry) {
   const names = [selectedCountry, ...Object.keys(ALIASES).filter(k => [].concat(ALIASES[k]).includes(selectedCountry))];
   const parties = `${e['Attacking state(s)'] || ''};${e['Target state / territory'] || ''}`;
   return names.some(name => {
-    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\function yearEvents() {
-  const q = $('search').value.trim().toLowerCase(), p = $('country').value;
-  return EVENTS.filter(e => +e.Year === state.year && (!q || e.text.includes(q)) &&
-    (!p || [p, ...Object.keys(ALIASES).filter(k => [].concat(ALIASES[k]).includes(p))]
-      .some(n => (e['Attacking state(s)'] + ' ' + e['Target state / territory']).includes(n))));
-}
-');
+    const escaped = name.replace(/[.*+?^${}()|[\\]\\\\]/g, ch => '\\' + ch);
     return new RegExp(`(^|[^A-Za-z])${escaped}(?=$|[^A-Za-z])`, 'i').test(parties);
   });
 }
