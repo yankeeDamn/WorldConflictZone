@@ -1,0 +1,415 @@
+@Rwandan Civil War and genocide|1990|1994|civil|Africa|-2,30
+A: Rwandan government; Interahamwe
+B: Rwandan Patriotic Front
+W: Ethnic politics, exile return and extremist mobilisation.
+O: RPF took power after genocide of about 800,000, mostly Tutsi.
+1990-10 RPF invasion
+1993 Arusha Accords
+1994-04 Genocide begins
+1994-07 RPF takes Kigali
+@Gulf War|1990|1991|interstate|Middle East|29.5,47
+A: United States-led coalition; Kuwait; Saudi Arabia; United Kingdom; France; Egypt
+B: Iraq
+W: Iraq's invasion of Kuwait over debt, oil and territorial claims.
+O: Kuwait liberated.
+1990-08-02 Invasion of Kuwait
+1991-01-17 Air campaign
+1991-02-28 Ceasefire
+@Somali Civil War|1991|-|civil|Africa|3,45
+A: Federal government; African Union forces; United States air support
+B: Al-Shabaab; clan militias; Islamic State affiliate
+W: State collapse, clan rivalry and jihadist insurgency.
+O: Ongoing.
+1991 Siad Barre falls
+1993 Battle of Mogadishu
+2006 Ethiopia intervenes
+2011 Al-Shabaab leaves Mogadishu
+2017 Mogadishu truck bombing
+2022 Government offensive
+2025 Al-Shabaab counter-offensive
+@Yugoslav Wars|1991|2001|civil|Europe|44,18
+A: Slovenia; Croatia; Bosnia and Herzegovina; Kosovo forces; NATO
+B: Federal Republic of Yugoslavia (Serbia); Bosnian Serb forces
+W: Breakup of Yugoslavia, nationalism and contested borders.
+O: New states; war crimes tribunals.
+1991 Slovenia and Croatia declare independence
+1992-04 War in Bosnia
+1995-07 Srebrenica genocide
+1995-12 Dayton Accords
+1998 Kosovo war
+1999-03 NATO bombing
+2001 Conflict in North Macedonia
+@Algerian Civil War|1992|2002|civil|Africa|36,3
+A: Algerian government
+B: Islamist armed groups
+W: Army cancelled an election Islamists were set to win.
+O: Government prevailed.
+1992-01 Election cancelled
+1997 Village massacres
+1999 Civil Concord
+@Tajikistan Civil War|1992|1997|civil|Asia|38.6,69
+A: Government; Russian support
+B: United Tajik Opposition
+W: Regional and ideological power struggle after the Soviet collapse.
+O: Power-sharing peace.
+1992 War begins
+1997-06 Peace accord
+@Chechen Wars|1994|2009|civil|Europe|43.3,45.7
+A: Russia
+B: Chechen separatists and Islamist insurgents
+W: Chechen independence and Russian territorial control.
+O: Russian control restored.
+1994-12 First war
+1996 Khasavyurt Accord
+1999-08 Second war
+2009 Counter-terrorism regime ends
+@Afghan civil war and Taliban era|1989|2001|civil|Asia|34.5,69
+A: Communist government, then mujahideen factions / Northern Alliance
+B: Mujahideen, then Taliban
+W: Power struggle after Soviet withdrawal.
+O: Taliban ruled most of the country until 2001.
+1992 Kabul falls to mujahideen
+1994 Taliban emerge
+1996-09 Taliban take Kabul
+@First and Second Congo Wars|1996|2003|interstate|Africa|-3,27
+A: Rwanda; Uganda; rebel movements
+B: Zaire / DR Congo; Angola, Zimbabwe, Namibia (1998 on, with Kinshasa)
+W: Aftermath of the Rwandan genocide, regime change and resources.
+O: Peace accords and transition; millions of deaths.
+1996 Rebellion backed by Rwanda
+1997-05 Mobutu falls
+1998-08 Second war
+2002 Pretoria and Luanda agreements
+2003 Transitional government
+@Eritrean–Ethiopian War|1998|2000|interstate|Africa|14.7,38.5
+A: Eritrea
+B: Ethiopia
+W: Disputed border around Badme.
+O: Algiers Agreement; peace declared 2018.
+1998-05 Fighting erupts
+2000-05 Ethiopian offensive
+2000-12 Algiers Agreement
+@Kargil War|1999|1999|interstate|Asia|34.5,76
+A: Pakistan
+B: India
+W: Infiltration across the Line of Control.
+O: Indian forces regained positions.
+1999-05 Infiltration detected
+1999-07 Pakistani withdrawal
+@Second Intifada|2000|2005|civil|Middle East|31.8,35.2
+A: Israel
+B: Palestinian armed groups
+W: Collapse of peace talks and grievances under occupation.
+O: Violence subsided; Israel left Gaza in 2005.
+2000-09 Uprising begins
+2002 West Bank offensive
+2005 Gaza disengagement
+@War in Afghanistan|2001|2021|intervention|Asia|34,66
+A: United States; United Kingdom; NATO; Afghan Republic
+B: Taliban; al-Qaeda
+W: September 11 attacks and the Taliban's sheltering of al-Qaeda.
+O: Taliban retook power.
+2001-10-07 Invasion
+2001-12 Taliban government gone
+2009 US surge
+2011 Bin Laden killed in Pakistan
+2014 NATO combat mission ends
+2020-02 Doha Agreement
+2021-08-15 Kabul falls
+@War in Darfur|2003|2020|civil|Africa|13.5,24.5
+A: Sudanese government; Janjaweed militias
+B: Darfur rebel movements
+W: Marginalisation, land and ethnic violence.
+O: 2020 Juba agreement; violence resumed within the 2023 war.
+2003 Rebellion
+2004 Mass atrocities draw world attention
+2009 ICC warrant for Bashir
+2020-10 Juba Peace Agreement
+@Iraq War|2003|2011|intervention|Middle East|33,44
+A: United States; United Kingdom; coalition
+B: Saddam government, then insurgents and militias
+W: Stated concern over weapons of mass destruction (none found) and regime change.
+O: Regime removed; prolonged insurgency; US left in 2011.
+2003-03-20 Invasion
+2003-12 Saddam captured
+2006 Sectarian war
+2007 US surge
+2011-12 US withdrawal
+@Mexican drug war|2006|-|civil|Americas|24,-105
+A: Mexican government
+B: Drug cartels
+W: Cartel competition and state efforts to suppress them.
+O: Ongoing.
+2006-12 Military deployed
+2019 Culiacán clashes
+2024 Sinaloa cartel split turns violent
+@2006 Lebanon War|2006|2006|interstate|Middle East|33.4,35.4
+A: Israel
+B: Hezbollah
+W: Hezbollah's capture of Israeli soldiers.
+O: UN Resolution 1701.
+2006-07-12 War begins
+2006-08-14 Ceasefire
+@Russo-Georgian War|2008|2008|interstate|Europe|42.2,44
+A: Russia; South Ossetia; Abkhazia
+B: Georgia
+W: Separatist regions and Georgia's Western alignment.
+O: Russian victory; recognition of breakaway regions.
+2008-08-07 Fighting over Tskhinvali
+2008-08-12 Ceasefire plan
+@Boko Haram insurgency|2009|-|civil|Africa|11.8,13
+A: Nigeria; Cameroon; Chad; Niger
+B: Boko Haram; ISWAP
+W: Jihadist movement exploiting poverty, abuses and weak state presence.
+O: Ongoing.
+2009 Uprising and crackdown
+2014 Chibok abduction
+2015 Regional offensive
+2016 Group splits
+2021 Leader Shekau dies
+@Libyan civil wars|2011|2020|civil|Africa|28,17
+A: Gaddafi government, later rival administrations
+B: Rebels; NATO (2011); Turkey, Russia, UAE backed sides later
+W: Arab Spring uprising, then rival claims to power.
+O: 2020 ceasefire; country still divided.
+2011-03 NATO intervention
+2011-10 Gaddafi killed
+2014 Second civil war
+2019 Haftar assault on Tripoli
+2020-10 Ceasefire
+@Syrian Civil War|2011|2024|civil|Middle East|35,38
+A: Assad government; Russia; Iran; Hezbollah
+B: Opposition forces; HTS; Kurdish-led SDF; Islamic State; Turkey and United States intervened
+W: Crackdown on protests, sectarian and regional rivalry.
+O: Assad government fell in December 2024.
+2011-03 Protests and repression
+2013 Ghouta chemical attack
+2014 Islamic State declares caliphate
+2015-09 Russia intervenes
+2016 Aleppo falls to government
+2019 Turkish offensive in northeast
+2024-12-08 Damascus falls; Assad flees
+@War in Mali and the Sahel|2012|-|civil|Africa|16,-2
+A: Mali; Burkina Faso; Niger; France (to 2022); Russian Africa Corps
+B: JNIM; Islamic State Sahel; Tuareg separatists
+W: Separatism, jihadism, coups and weak governance.
+O: Ongoing.
+2012 Northern rebellion
+2013-01 French intervention
+2015 Algiers peace accord
+2020 Coup in Mali
+2022 French exit from Mali
+2023 Niger coup
+2025 JNIM fuel blockade of Bamako
+@Central African Republic conflict|2013|-|civil|Africa|6.5,20.5
+A: Government; Russian and Rwandan forces
+B: Séléka, anti-balaka and successor groups
+W: Power struggle and sectarian violence.
+O: Ongoing at lower intensity.
+2013-03 Séléka seizes Bangui
+2014 UN mission deploys
+2019 Peace agreement
+2021 Rebel assault repelled
+@War against the Islamic State|2014|2019|intervention|Middle East|35,42
+A: Iraq; Kurdish forces; United States-led coalition; Iran-backed militias
+B: Islamic State
+W: Islamic State's seizure of territory in Iraq and Syria.
+O: Territorial caliphate destroyed; insurgency persists.
+2014-06 Mosul falls
+2017-07 Mosul retaken
+2019-03 Baghouz falls
+@Russia–Ukraine war|2014|-|interstate|Europe|48.5,35
+A: Russia; North Korea (troops from 2024)
+B: Ukraine; Western military and financial support
+W: Russia cites NATO expansion and protection of Russian speakers; Ukraine and most states call it aggression against Ukrainian sovereignty.
+O: Ongoing.
+2014-02 Crimea seized
+2014-04 War in Donbas
+2015-02 Minsk II
+2022-02-24 Full-scale invasion
+2022-09 Ukrainian counter-offensives
+2023-05 Bakhmut falls
+2023-06 Ukrainian summer offensive
+2024-08 Ukraine enters Kursk region
+2025-08 Trump and Putin meet in Alaska
+2026-11 US-brokered talks in Abu Dhabi
+2026-12 Christmas ceasefire expires on the 25th; strikes resume
+@Yemeni Civil War|2014|-|civil|Middle East|15.5,46
+A: Internationally recognised government; Saudi-led coalition
+B: Houthis; Iranian support
+W: Failed political transition and Houthi seizure of Sanaa.
+O: Ongoing; 2022 truce has given way to renewed escalation.
+2014-09 Houthis take Sanaa
+2015-03 Saudi-led intervention
+2018 Hodeidah offensive and Stockholm Agreement
+2022-04 UN truce
+2023-11 Red Sea shipping attacks
+2026-03 Houthis enter the Iran war
+2026-09 Bab al-Mandab offensive and attacks on Saudi airports
+@Kivu and M23 conflict|2012|-|civil|Africa|-1.7,29.2
+A: DR Congo; allied militias; Burundi
+B: M23; Rwanda (per UN experts)
+W: Ethnic tension, cross-border security claims and mineral wealth.
+O: Ongoing despite Doha and Washington deals.
+2012 M23 rebellion takes Goma briefly
+2013 M23 defeated
+2021 M23 resurges
+2025-01 M23 takes Goma
+2025-02 Bukavu falls
+2025 Washington and Doha agreements
+2026-12 Rebel advance reported toward an eastern city
+@Second Nagorno-Karabakh War and 2023 offensive|2020|2023|interstate|Europe|39.8,46.8
+A: Azerbaijan; Turkish support
+B: Armenia; Karabakh Armenians
+W: Azerbaijan moved to regain the region.
+O: Azerbaijan took full control; Armenian population fled.
+2020-09 War
+2020-11 Russian-brokered ceasefire
+2023-09 One-day offensive
+@Tigray War|2020|2022|civil|Africa|13.8,39
+A: Ethiopia; Eritrea; Amhara forces
+B: Tigray People's Liberation Front
+W: Political rupture between the federal government and Tigray's leadership.
+O: Pretoria Agreement.
+2020-11 War begins
+2021 TPLF retakes Mekelle
+2022-11 Pretoria ceasefire
+@Myanmar civil war|2021|-|civil|Asia|21,96
+A: Military government
+B: National Unity Government forces; ethnic armed organisations
+W: February 2021 coup and repression of protests, on top of long ethnic conflicts.
+O: Ongoing.
+2021-02-01 Coup
+2023-10 Operation 1027 offensive
+2024 Lashio falls to rebels
+2025 Army-run elections and counter-offensives
+2026-12 36-hour Christmas ceasefire announced
+@Sudan civil war|2023|-|civil|Africa|15.5,32.5
+A: Sudanese Armed Forces
+B: Rapid Support Forces
+W: Power struggle between two military leaders over integrating the RSF.
+O: Ongoing; massive displacement and famine.
+2023-04-15 Fighting erupts in Khartoum
+2023-11 RSF gains in Darfur
+2025-03 Army retakes central Khartoum
+2025-10 RSF takes El Fasher
+2026-11 Army offensive in Kordofan
+2026-12 UAE leaves the four-nation peace effort
+@Gaza war|2023|-|interstate|Middle East|31.4,34.4
+A: Israel
+B: Hamas; Palestinian Islamic Jihad
+W: Hamas-led attack of 7 October 2023; wider occupation and blockade context.
+O: Ceasefire since October 2025, with continued Israeli strikes and deaths.
+2023-10-07 Attack on Israel; war begins
+2023-11 Temporary truce
+2024-05 Rafah offensive
+2025-01 Ceasefire, broken in March
+2025-10 New ceasefire
+2026-12 Gadi Eisenkot takes office as Israeli prime minister and backs the US Gaza plan
+@India–Pakistan 2025 conflict|2025|2025|interstate|Asia|32,74
+A: India
+B: Pakistan
+W: India blamed Pakistan-linked militants for the Pahalgam attack; Pakistan denied it.
+O: Ceasefire after four days.
+2025-04 Pahalgam attack
+2025-05-07 Operation Sindoor
+2025-05-10 Ceasefire
+@Thailand–Cambodia border conflict|2025|2025|interstate|Asia|14.4,104
+A: Thailand
+B: Cambodia
+W: Long-disputed frontier and temple areas; each side blamed the other.
+O: Ceasefire on 27 December 2025.
+2025-07 Five days of fighting
+2025-12-07 Fighting resumes
+2025-12-27 Ceasefire
+@Twelve-Day War (Israel–Iran)|2025|2025|interstate|Middle East|33,52
+A: Israel; United States
+B: Iran
+W: Israel and the US cited Iran's nuclear and missile programmes; Iran called the attacks unlawful aggression.
+O: Ceasefire on 24 June 2025.
+2025-06-13 Israeli strikes
+2025-06-22 US strikes nuclear sites
+2025-06-23 Iran strikes Al Udeid in Qatar
+2025-06-24 Ceasefire
+@Afghanistan–Pakistan conflict|2025|-|interstate|Asia|33.5,70
+A: Pakistan
+B: Afghanistan (Taliban government)
+W: Pakistan says Afghanistan shelters TTP militants; the Taliban deny it.
+O: Ongoing; holiday ceasefires did not end it.
+2025-10 Border clashes; Doha ceasefire on the 19th
+2026-02-21 Pakistani air strikes
+2026-02-27 Pakistan declares "open war"
+2026-03 Eid al-Fitr ceasefire
+2026-04 China-hosted talks in Urumqi
+2026-09 Fighting flares after Kohat attack
+2026-12 Strikes reported again
+@US operation in Venezuela|2026|2026|intervention|Americas|10.5,-66.9
+A: United States
+B: Venezuela
+W: US framed it as law enforcement against drug-trafficking charges; critics say it breached international law.
+O: Nicolás Maduro captured and removed from the country.
+2026-01-03 US strikes and capture of Maduro
+@2026 Iran war|2026|-|interstate|Middle East|32,53
+A: United States; Israel; with Gulf states drawn in
+B: Iran; Hezbollah; Houthis; Iraqi armed groups
+W: US and Israel cited Iran's nuclear programme, pre-emption and regime change; Iran says its attacks are retaliation and defence.
+O: Ongoing; the June memorandum collapsed in July.
+2026-02-28 US and Israeli strikes; Supreme Leader Khamenei killed; Iran retaliates and blocks Hormuz
+2026-03-08 Mojtaba Khamenei named supreme leader
+2026-04-08 Two-week ceasefire
+2026-04-13 US naval blockade
+2026-06-17 Islamabad Memorandum signed
+2026-07-08 Ceasefire collapses
+2026-09 Renewed US–Iran attacks
+2026-11-03 Iran rejects a US counterproposal
+2026-12 Tanker strikes; no serious talks under way
+@2026 Lebanon war|2026|-|interstate|Middle East|33.6,35.6
+A: Israel
+B: Hezbollah
+W: Hezbollah attacked after the strikes on Iran; Israel aims to disarm it and hold a security zone.
+O: Ceasefire of 16 April with continued Israeli strikes.
+2026-03-02 Hezbollah strikes Israel
+2026-03-03 Israeli ground invasion
+2026-04-16 Israel–Lebanon ceasefire
+@US strikes on Cuba|2026|-|interstate|Americas|23.1,-82.3
+A: United States
+B: Cuba
+W: US says it targeted drone and missile production; Cuba rejects this and the evidence is disputed. Follows a year-long fuel blockade.
+O: Developing; the US has warned of further action.
+2026-12-28 US air strikes on Havana harbour and military warehouses
+@Liberian and Sierra Leonean civil wars|1989|2003|civil|Africa|7.5,-10.5
+A: Governments of Liberia and Sierra Leone; ECOWAS; United Kingdom (2000)
+B: Rebel movements including NPFL and RUF
+W: Misrule, ethnic mobilisation and control of diamonds and timber.
+O: Peace in Sierra Leone (2002) and Liberia (2003).
+1989 Taylor's invasion of Liberia
+1991 RUF war begins in Sierra Leone
+2000 British intervention
+2002 Sierra Leone war declared over
+2003-08 Accra peace agreement
+@South Sudan civil war|2013|2020|civil|Africa|7,30
+A: Government of Salva Kiir; Uganda
+B: Opposition of Riek Machar
+W: Power struggle within the ruling movement, with ethnic mobilisation.
+O: Unity government in 2020; peace remains fragile.
+2013-12 Fighting in Juba
+2015 Peace deal
+2016 Deal collapses
+2018 Revitalised agreement
+2020-02 Unity government
+@Cabo Delgado insurgency|2017|-|civil|Africa|-12,39.8
+A: Mozambique; Rwanda; regional forces
+B: Islamic State affiliate
+W: Jihadism, local grievances and disputes over gas and mineral wealth.
+O: Ongoing.
+2017-10 First attacks
+2021-03 Attack on Palma
+2021-07 Rwandan troops deploy
+@Haiti gang crisis|2021|-|civil|Americas|18.6,-72.3
+A: Haitian government; international security mission
+B: Armed gangs
+W: State collapse after the president's assassination.
+O: Ongoing.
+2021-07 President Moïse assassinated
+2024-03 Gang offensive forces the prime minister out
+2024-06 Kenyan-led mission arrives

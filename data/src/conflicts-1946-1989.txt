@@ -1,0 +1,427 @@
+@Greek Civil War|1946|1949|civil|Europe|39,22
+A: Greek government; with United Kingdom and United States support
+B: Communist Democratic Army
+W: Post-occupation struggle between royalist government and communists.
+O: Government victory.
+1946 Insurgency begins
+1947 Truman Doctrine aid
+1949-10 Communists halt fighting
+@First Indochina War|1946|1954|independence|Asia|18,105
+A: France; State of Vietnam
+B: Việt Minh
+W: Vietnamese independence against restored French colonial rule.
+O: Geneva Accords; Vietnam divided, Laos and Cambodia independent.
+1946-12 War begins in Hanoi
+1950 China and US step up support to opposite sides
+1954-05 Dien Bien Phu falls
+1954-07 Geneva Accords
+@First Kashmir War|1947|1949|interstate|Asia|34,75
+A: India
+B: Pakistan; tribal forces
+W: Disputed accession of Jammu and Kashmir at partition.
+O: UN ceasefire; Kashmir divided.
+1947-10 Tribal incursion; accession to India
+1948 Regular armies engaged
+1949-01 Ceasefire
+@First Arab–Israeli War|1948|1949|interstate|Middle East|31.5,35
+A: Israel
+B: Egypt; Jordan; Syria; Iraq; Lebanon; Palestinian forces
+W: Conflict over partition of Palestine and Israel's declaration of independence.
+O: Israel prevailed; about 700,000 Palestinians displaced; armistices.
+1948-05-15 Arab armies enter
+1949 Armistice agreements
+@Internal conflicts in Myanmar|1948|2020|civil|Asia|21,96
+A: Myanmar central governments
+B: Ethnic armed organisations; communist insurgents
+W: Ethnic autonomy, ideology and military rule.
+O: Merged into the post-2021 civil war.
+1948 Independence and first uprisings
+1962 Military coup
+1989 Communist Party of Burma collapses; ceasefires
+2011 Fighting resumes in Kachin
+2017 Mass expulsion of Rohingya
+@Malayan Emergency|1948|1960|independence|Asia|4,102
+A: United Kingdom; Commonwealth forces; Malaya
+B: Malayan National Liberation Army
+W: Communist insurgency against colonial rule.
+O: Government victory.
+1948-06 Emergency declared
+1951 High Commissioner Gurney killed
+1957 Malaya independent
+1960 Emergency ends
+@Korean War|1950|1953|interstate|Asia|38,127
+A: North Korea; China; Soviet Union (support)
+B: South Korea; United States; United Nations Command
+W: Divided peninsula with rival governments each claiming all of Korea.
+O: Armistice; no peace treaty.
+1950-06-25 North invades
+1950-09 Inchon landing
+1950-10 China intervenes
+1951 Front stabilises; talks begin
+1953-07-27 Armistice
+@Algerian War|1954|1962|independence|Africa|33,3
+A: FLN
+B: France
+W: Algerian independence from French rule.
+O: Algeria independent.
+1954-11 FLN uprising
+1957 Battle of Algiers
+1958 French Fourth Republic collapses
+1962-03 Évian Accords
+@Vietnam War|1955|1975|civil|Asia|16,107
+A: North Vietnam; Viet Cong; support from China and Soviet Union
+B: South Vietnam; United States; South Korea; Australia; Thailand; New Zealand; Philippines
+W: Struggle over reunification and communism, escalated by Cold War intervention.
+O: North Vietnam won; reunification in 1976.
+1955 Southern state consolidates under Diệm
+1960 National Liberation Front formed
+1964-08 Gulf of Tonkin incident
+1965 US ground troops and Rolling Thunder
+1968-01 Tet Offensive
+1970 Incursion into Cambodia
+1973-01 Paris Peace Accords
+1975-04-30 Saigon falls
+@Suez Crisis|1956|1956|interstate|Middle East|30,32.5
+A: Israel; United Kingdom; France
+B: Egypt
+W: Egypt's nationalisation of the Suez Canal and border tensions.
+O: Invaders withdrew under US and Soviet pressure.
+1956-07 Canal nationalised
+1956-10-29 Israel attacks
+1956-11 Anglo-French landings and ceasefire
+@Hungarian Revolution|1956|1956|intervention|Europe|47.5,19
+A: Soviet Union
+B: Hungarian revolutionaries and government of Imre Nagy
+W: Uprising against Soviet-backed rule; Hungary moved to leave the Warsaw Pact.
+O: Soviet suppression.
+1956-10-23 Uprising
+1956-11-04 Soviet assault
+@Sudanese civil wars (first and second)|1955|2005|civil|Africa|9,30
+A: Sudanese government
+B: Southern rebels (Anyanya, later SPLM/A)
+W: Southern marginalisation, religion, identity and resources; pause 1972–1983.
+O: 2005 peace agreement; South Sudan independent in 2011.
+1955 Southern mutiny
+1972 Addis Ababa Agreement
+1983 War resumes
+2005-01 Comprehensive Peace Agreement
+@Cuban Revolution and Bay of Pigs|1956|1961|civil|Americas|22,-79
+A: 26th of July Movement
+B: Batista government; later US-backed exiles
+W: Opposition to Batista's dictatorship; later US effort to overthrow Castro.
+O: Castro government established and held.
+1956-12 Granma landing
+1959-01 Batista flees
+1961-04 Bay of Pigs invasion fails
+@Congo Crisis|1960|1965|civil|Africa|-4,22
+A: Central government; United Nations force; Belgium
+B: Katanga and South Kasai secessionists; Simba rebels
+W: Secession, Cold War rivalry and turmoil after independence.
+O: Mobutu took power.
+1960 Independence, mutiny, Katanga secedes
+1961-01 Lumumba killed
+1963 Katanga reintegrated
+1964 Simba rebellion
+1965-11 Mobutu coup
+@Portuguese Colonial War|1961|1974|independence|Africa|-12,18
+A: Portugal
+B: Liberation movements in Angola, Guinea-Bissau and Mozambique
+W: Independence from Portuguese rule.
+O: 1974 Lisbon revolution led to independence.
+1961 Angolan uprising
+1963 War in Guinea-Bissau
+1964 War in Mozambique
+1974-04 Carnation Revolution
+@Eritrean War of Independence|1961|1991|independence|Africa|15,39
+A: Eritrean Liberation Front; EPLF
+B: Ethiopia
+W: Eritrea's annexation and demand for independence.
+O: Eritrea independent (1993 referendum).
+1961 Armed struggle begins
+1962 Ethiopia annexes Eritrea
+1988 Battle of Afabet
+1991-05 EPLF takes Asmara
+@North Yemen Civil War|1962|1970|civil|Middle East|15.4,44.2
+A: Republicans; Egypt
+B: Royalists; Saudi Arabia support
+W: Overthrow of the imamate and regional rivalry.
+O: Republic survived with a compromise settlement.
+1962-09 Coup
+1967 Egypt withdraws
+1970 Reconciliation
+@Sino-Indian War|1962|1962|interstate|Asia|33,79
+A: China
+B: India
+W: Disputed Himalayan frontier and tension over Tibet.
+O: Chinese victory; unilateral ceasefire.
+1962-10-20 Offensive
+1962-11-21 Ceasefire
+@Colombian armed conflict|1964|-|civil|Americas|4,-73
+A: Colombian government; paramilitaries
+B: FARC; ELN; other armed groups
+W: Land inequality, political exclusion and later the drug economy.
+O: Ongoing despite the 2016 FARC peace accord.
+1964 FARC and ELN emerge
+1984 First ceasefire attempt with FARC
+1999 Failed Caguán peace process
+2008 Cross-border raid into Ecuador
+2016-11 Peace accord with FARC
+2025 Violence surges in Catatumbo
+@Indo-Pakistani War of 1965|1965|1965|interstate|Asia|32,74
+A: Pakistan
+B: India
+W: Kashmir dispute.
+O: UN ceasefire; Tashkent Declaration.
+1965-08 Operation Gibraltar
+1965-09 War across the international border; ceasefire
+@Nigerian Civil War (Biafra)|1967|1970|civil|Africa|5.5,7.5
+A: Nigeria
+B: Biafra
+W: Ethnic violence, coups and Biafran secession.
+O: Biafra reintegrated; mass famine deaths.
+1967-07 War begins
+1968 Blockade causes famine
+1970-01 Biafra surrenders
+@Six-Day War|1967|1967|interstate|Middle East|31,34
+A: Israel
+B: Egypt; Syria; Jordan
+W: Mounting regional crisis, closure of the Straits of Tiran and troop build-ups.
+O: Israel occupied Sinai, Gaza, West Bank, East Jerusalem and Golan.
+1967-06-05 Israeli air strikes
+1967-06-10 War ends
+@Cambodian conflicts|1967|1991|civil|Asia|12.5,105
+A: Successive Cambodian governments; Vietnam (1978–89)
+B: Khmer Rouge and other factions
+W: Civil war, spillover from Vietnam, genocide under the Khmer Rouge and Vietnamese occupation.
+O: 1991 Paris Peace Accords.
+1970 Lon Nol coup
+1975-04 Khmer Rouge take Phnom Penh
+1978-12 Vietnam invades
+1989 Vietnam withdraws
+1991-10 Paris accords
+@The Troubles (Northern Ireland)|1969|1998|civil|Europe|54.6,-6.6
+A: United Kingdom; loyalist paramilitaries
+B: Provisional IRA and other republicans
+W: Constitutional status of Northern Ireland and discrimination.
+O: Good Friday Agreement.
+1969 British troops deployed
+1972 Bloody Sunday
+1981 Hunger strikes
+1994 Ceasefires
+1998-04 Good Friday Agreement
+@Bangladesh Liberation War and 1971 Indo-Pakistani War|1971|1971|independence|Asia|23.7,90.3
+A: Bangladeshi forces; India
+B: Pakistan
+W: Political crisis and military crackdown in East Pakistan.
+O: Bangladesh independent.
+1971-03 Crackdown; independence declared
+1971-12-03 War with India
+1971-12-16 Pakistan surrenders in Dhaka
+@Rhodesian Bush War|1964|1979|independence|Africa|-19,30
+A: ZANLA; ZIPRA
+B: Rhodesia
+W: Opposition to white-minority rule.
+O: Zimbabwe independent in 1980.
+1965 Unilateral declaration of independence
+1972 Insurgency intensifies
+1979-12 Lancaster House Agreement
+@Yom Kippur War|1973|1973|interstate|Middle East|30,33
+A: Egypt; Syria
+B: Israel
+W: Recovering territory lost in 1967.
+O: Ceasefire; led to Camp David diplomacy.
+1973-10-06 Surprise attack
+1973-10-25 Ceasefire takes hold
+@Cyprus conflict and Turkish invasion|1974|1974|interstate|Europe|35,33
+A: Turkey
+B: Cyprus; Greek-backed coup forces
+W: Greek junta-backed coup and fears for Turkish Cypriots.
+O: Island remains divided.
+1974-07-15 Coup
+1974-07-20 Turkish landing
+1974-08 Second offensive
+@Western Sahara conflict|1975|-|independence|Africa|24.5,-13
+A: Morocco; Mauritania (to 1979)
+B: Polisario Front; Algerian support
+W: Sovereignty over former Spanish Sahara.
+O: Unresolved; 1991 ceasefire broke down in 2020.
+1975 Green March
+1976 Sahrawi republic declared
+1979 Mauritania withdraws
+1991 UN ceasefire
+2020-11 Fighting resumes
+@Lebanese Civil War|1975|1990|civil|Middle East|33.9,35.8
+A: Christian militias and allies
+B: Muslim, leftist and Palestinian factions; Syria and Israel intervened
+W: Sectarian power-sharing, Palestinian armed presence and outside intervention.
+O: Taif Agreement.
+1975-04 War begins
+1976 Syria intervenes
+1982 Israel invades
+1989 Taif Agreement
+1990-10 Fighting ends
+@Angolan Civil War|1975|2002|civil|Africa|-12,17.5
+A: MPLA government; Cuba
+B: UNITA; FNLA; South Africa
+W: Power struggle after independence, fuelled by Cold War backing, oil and diamonds.
+O: Government victory.
+1975 Independence and war
+1988 Cuito Cuanavale
+1991 Bicesse Accords
+1992 War resumes after election
+2002-02 Savimbi killed
+@Mozambican Civil War|1977|1992|civil|Africa|-18,35
+A: FRELIMO government
+B: RENAMO
+W: Post-independence struggle backed by Rhodesia and South Africa.
+O: Rome peace accords.
+1977 War begins
+1984 Nkomati Accord
+1992-10 Peace signed
+@East Timor occupation|1975|1999|independence|Asia|-8.8,125.7
+A: Indonesia
+B: FRETILIN / FALINTIL
+W: Indonesian annexation of the former Portuguese colony.
+O: 1999 referendum; independence in 2002.
+1975-12-07 Invasion
+1991 Santa Cruz massacre
+1999-08 Referendum and violence
+@Ogaden War|1977|1978|interstate|Africa|7,44
+A: Somalia
+B: Ethiopia; Cuba; Soviet Union
+W: Somali claim to the Ogaden.
+O: Somalia withdrew.
+1977-07 Invasion
+1978-03 Withdrawal
+@Cambodian–Vietnamese War|1978|1989|interstate|Asia|12,105
+A: Vietnam
+B: Democratic Kampuchea and resistance coalition
+W: Khmer Rouge border attacks and atrocities.
+O: Vietnam withdrew.
+1978-12 Invasion
+1979-01 Phnom Penh taken
+1989-09 Withdrawal completed
+@Uganda–Tanzania War|1978|1979|interstate|Africa|-1,31.5
+A: Uganda; Libya
+B: Tanzania; Ugandan exiles
+W: Idi Amin's seizure of Tanzanian territory.
+O: Amin overthrown.
+1978-10 Ugandan invasion
+1979-04 Kampala falls
+@Sino-Vietnamese War|1979|1979|interstate|Asia|22,106
+A: China
+B: Vietnam
+W: Response to Vietnam's occupation of Cambodia and border tension.
+O: Chinese withdrawal; both claimed success.
+1979-02-17 Invasion
+1979-03 Withdrawal
+@Soviet–Afghan War|1979|1989|intervention|Asia|34,66
+A: Soviet Union; Afghan government
+B: Mujahideen; support from Pakistan, United States and Saudi Arabia
+W: Soviet effort to sustain a communist government.
+O: Soviet withdrawal; civil war continued.
+1979-12-24 Invasion
+1986 Stinger missiles supplied
+1988 Geneva Accords
+1989-02 Last Soviet troops leave
+@Salvadoran Civil War|1980|1992|civil|Americas|13.7,-89
+A: Government; US support
+B: FMLN
+W: Inequality, repression and military rule.
+O: Chapultepec peace accords.
+1980 Archbishop Romero killed; war begins
+1981 El Mozote massacre
+1992-01 Peace accords
+@Iran–Iraq War|1980|1988|interstate|Middle East|31,48
+A: Iraq
+B: Iran
+W: Border and waterway disputes, fear of revolutionary Iran and regional rivalry.
+O: UN ceasefire; no major territorial change.
+1980-09-22 Iraq invades
+1982 Iran retakes Khorramshahr
+1984 Tanker War
+1988-03 Halabja chemical attack
+1988-08 Ceasefire
+@Falklands War|1982|1982|interstate|Americas|-51.7,-59
+A: Argentina
+B: United Kingdom
+W: Sovereignty dispute over the islands.
+O: British victory.
+1982-04-02 Invasion
+1982-06-14 Argentine surrender
+@1982 Lebanon War|1982|1985|interstate|Middle East|33.5,35.5
+A: Israel
+B: PLO; Syria; Lebanese factions
+W: Attacks involving the PLO and Israel's aim to remove it from Lebanon.
+O: PLO left Beirut; Israel kept a southern zone until 2000.
+1982-06-06 Invasion
+1982-09 Sabra and Shatila massacre
+1985 Partial withdrawal
+@Sri Lankan Civil War|1983|2009|civil|Asia|8.5,80.5
+A: Sri Lankan government; Indian peacekeepers (1987–90)
+B: Tamil Tigers (LTTE)
+W: Ethnic grievances and demand for a Tamil state.
+O: Government victory with very high civilian toll.
+1983-07 Anti-Tamil violence
+1987 Indian intervention
+2002 Ceasefire
+2009-05 LTTE defeated
+@US invasions of Grenada and Panama|1983|1989|intervention|Americas|9,-79.5
+A: United States
+B: Grenada (1983); Panama (1989)
+W: Stated protection of US citizens and removal of hostile regimes.
+O: Governments replaced.
+1983-10-25 Grenada invaded
+1989-12-20 Panama invaded
+@Lord's Resistance Army insurgency|1987|-|civil|Africa|3,32
+A: Uganda; regional forces
+B: Lord's Resistance Army
+W: Northern Ugandan grievances turned into a brutal cult-like insurgency.
+O: Much weakened; scattered remnants.
+1987 Insurgency begins
+2006 Juba talks
+2008 Regional offensive
+2021 Commander Ongwen sentenced by ICC
+@First Nagorno-Karabakh War|1988|1994|interstate|Europe|39.9,46.7
+A: Armenia; Karabakh Armenians
+B: Azerbaijan
+W: Status of an Armenian-majority region within Azerbaijan.
+O: Armenian side held the region and surrounding districts.
+1988 Karabakh seeks to join Armenia
+1992 Full war
+1994-05 Ceasefire
+@Indonesian National Revolution|1945|1949|independence|Asia|-7,110
+A: Indonesian Republic
+B: Netherlands; United Kingdom (early phase)
+W: Indonesia's declaration of independence against restored Dutch rule.
+O: Dutch transferred sovereignty.
+1945-08 Independence proclaimed
+1947 First Dutch offensive
+1948 Second Dutch offensive
+1949-12 Sovereignty transferred
+@Guatemalan Civil War|1960|1996|civil|Americas|15.5,-90.3
+A: Guatemalan government
+B: Left-wing guerrillas
+W: Inequality, repression and the legacy of the 1954 coup.
+O: Peace accords; most atrocities attributed to the state.
+1960 Insurgency begins
+1981 Scorched-earth campaigns
+1996-12 Peace accords
+@Kurdish–Turkish conflict (PKK)|1984|2025|civil|Middle East|37.5,43
+A: Turkey
+B: PKK
+W: Kurdish rights and self-rule.
+O: PKK announced its dissolution in 2025; process continuing.
+1984 Armed campaign begins
+1999 Öcalan captured
+2013 Peace process
+2015 Fighting resumes
+2025-05 PKK announces dissolution
+@Peruvian internal conflict (Shining Path)|1980|2000|civil|Americas|-13,-74
+A: Peruvian government
+B: Shining Path; MRTA
+W: Maoist insurgency amid rural poverty and exclusion.
+O: Insurgency largely defeated.
+1980 Insurgency begins
+1992 Guzmán captured
+2000 Main phase ends

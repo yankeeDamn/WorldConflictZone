@@ -1,0 +1,249 @@
+@Boxer Rebellion and intervention|1899|1901|intervention|Asia|39.9,116.4
+A: United Kingdom; France; Germany; Japan; Russian Empire; United States; Italy; Austria-Hungary
+B: Qing China; Boxer militias
+W: Anti-foreign and anti-Christian uprising backed by the Qing court; powers intervened to relieve besieged legations and protect their interests.
+O: Allied victory; the Boxer Protocol (1901) imposed indemnities and foreign garrisons.
+1899 Boxer violence spreads in Shandong and northern China
+1900-06 Siege of the Beijing legations begins
+1900-08-14 Allied relief force takes Beijing
+1901-09-07 Boxer Protocol signed
+@Second Boer War|1899|1902|interstate|Africa|-28,26
+A: United Kingdom
+B: South African Republic (Transvaal); Orange Free State
+W: British imperial ambitions, control of the Witwatersrand gold fields and disputes over rights of British settlers.
+O: British victory; Treaty of Vereeniging annexed the Boer republics.
+1899-10 Boer ultimatum expires; war begins
+1900 British capture Bloemfontein and Pretoria; guerrilla phase starts
+1901 Scorched-earth policy and concentration camps expand
+1902-05-31 Treaty of Vereeniging
+@Philippine–American War|1899|1902|independence|Asia|14.6,121
+A: United States
+B: First Philippine Republic
+W: Filipino independence movement resisted US annexation after the Spanish–American War.
+O: US victory; resistance continued in places for years.
+1899-02 Fighting breaks out at Manila
+1901-03 Emilio Aguinaldo captured
+1902-07-04 US declares the war over
+@Russo-Japanese War|1904|1905|interstate|Asia|39,122
+A: Japan
+B: Russian Empire
+W: Rival imperial ambitions in Manchuria and Korea.
+O: Japanese victory; Treaty of Portsmouth.
+1904-02-08 Japanese attack on Port Arthur
+1905-01 Port Arthur surrenders
+1905-05 Battle of Tsushima
+1905-09-05 Treaty of Portsmouth
+@Mexican Revolution|1910|1920|civil|Americas|23,-102
+A: Díaz and Huerta governments; later Constitutionalists
+B: Maderistas; Villistas; Zapatistas
+W: Dictatorship, land inequality and a contested 1910 election.
+O: 1917 constitution; Constitutionalist-led state consolidated.
+1910-11 Madero calls for revolt
+1911-05 Díaz resigns
+1913-02 Huerta coup; Madero killed
+1914 US occupies Veracruz; Huerta falls
+1915 Obregón defeats Villa at Celaya
+1916 US Punitive Expedition pursues Villa
+1917-02 New constitution
+1919 Zapata assassinated
+1920 Carranza overthrown and killed
+@Italo-Turkish War|1911|1912|interstate|Africa|32.9,13.2
+A: Italy
+B: Ottoman Empire
+W: Italian colonial expansion into Ottoman North Africa.
+O: Italy took Tripolitania, Cyrenaica and the Dodecanese.
+1911-09-29 Italy declares war
+1912-10 Treaty of Ouchy
+@Balkan Wars|1912|1913|interstate|Europe|42,23
+A: Serbia; Greece; Montenegro; Bulgaria
+B: Ottoman Empire; (1913) Bulgaria against its former allies and Romania
+W: Balkan states sought Ottoman territory, then fought over dividing Macedonia.
+O: Ottomans lost most European lands; Bulgaria lost gains in the second war.
+1912-10 First Balkan War begins
+1913-05 Treaty of London
+1913-06 Second Balkan War begins
+1913-08 Treaty of Bucharest
+@World War I|1914|1918|interstate|Global|49,8
+A: France; United Kingdom; Russian Empire; Serbia; Italy; Japan; United States; Romania; Belgium
+B: Germany; Austria-Hungary; Ottoman Empire; Bulgaria
+W: Alliance system, militarism, imperial rivalry and nationalism; triggered by the assassination of Archduke Franz Ferdinand.
+O: Allied victory; collapse of four empires; Treaty of Versailles (1919).
+1914-06-28 Assassination in Sarajevo
+1914-07-28 Austria-Hungary declares war on Serbia
+1914-09 First Battle of the Marne
+1915 Gallipoli campaign; Italy joins; Serbia overrun
+1916 Verdun and the Somme
+1917-04 United States enters
+1917-11 Bolshevik Revolution takes Russia out of the war
+1918-03 Treaty of Brest-Litovsk; German spring offensive
+1918-11-11 Armistice
+@Russian Revolution and Civil War|1917|1922|civil|Europe|55.7,37.6
+A: Bolsheviks (Red Army)
+B: White armies; Allied intervention (United Kingdom; France; Japan; United States)
+W: Struggle for power after the revolutions of 1917.
+O: Bolshevik victory; USSR founded in 1922.
+1917-11 Bolsheviks seize power
+1918 Civil war and foreign landings
+1919 White offensives under Kolchak and Denikin fail
+1920 Red victory in the south; Wrangel evacuates Crimea
+1921 Kronstadt revolt and peasant risings suppressed
+1922-10 Japan leaves Vladivostok
+1922-12 USSR formed
+@Polish–Soviet War|1919|1921|interstate|Europe|52,24
+A: Poland; Ukrainian People's Republic
+B: Soviet Russia; Soviet Ukraine
+W: Contested borderlands after the collapse of empires.
+O: Treaty of Riga set the border.
+1919 Fighting spreads across the borderlands
+1920-05 Poles take Kyiv
+1920-08 Battle of Warsaw halts the Red Army
+1921-03 Treaty of Riga
+@Irish War of Independence and Civil War|1919|1923|independence|Europe|53.3,-8
+A: Irish Republican Army; later Irish Free State
+B: United Kingdom; later Anti-Treaty IRA
+W: Irish independence, then a split over the 1921 treaty.
+O: Irish Free State established; island partitioned.
+1919-01 Guerrilla war begins
+1920 Bloody Sunday in Dublin
+1921-12 Anglo-Irish Treaty
+1922-06 Civil war begins
+1923-05 Anti-Treaty forces cease fire
+@Greco-Turkish War and Turkish War of Independence|1919|1922|interstate|Middle East|39,31
+A: Turkish Nationalists
+B: Greece; with Allied occupation forces
+W: Partition of the Ottoman Empire and Greek claims in Anatolia.
+O: Turkish victory; Treaty of Lausanne (1923).
+1919-05 Greek landing at Smyrna
+1920-08 Treaty of Sèvres
+1921-09 Greek advance stopped at the Sakarya
+1922-09 Turks retake Smyrna
+@Rif War|1921|1926|independence|Africa|35,-4
+A: Spain; France
+B: Rif Republic (Morocco)
+W: Berber resistance to colonial rule under Abd el-Krim.
+O: Franco-Spanish victory.
+1921-07 Spanish disaster at Annual
+1925 France joins; Alhucemas landing
+1926-05 Abd el-Krim surrenders
+@Chinese Civil War|1927|1949|civil|Asia|32,114
+A: Nationalists (Kuomintang)
+B: Chinese Communist Party
+W: Struggle over who would rule China and its social order.
+O: Communists won on the mainland; Nationalists moved to Taiwan.
+1927-04 Nationalist purge of Communists
+1930 Encirclement campaigns begin
+1934 Long March begins
+1937 Uneasy united front against Japan
+1941 New Fourth Army incident breaks the front in practice
+1946 Full-scale war resumes
+1948 Manchurian and Huaihai campaigns
+1949-10-01 People's Republic proclaimed
+@Chaco War|1932|1935|interstate|Americas|-21,-61
+A: Paraguay
+B: Bolivia
+W: Disputed Gran Chaco, thought to hold oil.
+O: Paraguay gained most of the territory (1938 treaty).
+1932 Fighting over frontier forts
+1933 Paraguayan advances
+1935-06 Ceasefire
+@Japanese invasion of Manchuria|1931|1933|interstate|Asia|43,125
+A: Japan
+B: China
+W: Japanese military sought Manchuria's resources and strategic depth.
+O: Puppet state of Manchukuo; Japan left the League of Nations.
+1931-09-18 Mukden Incident
+1932-03 Manchukuo declared
+1933-05 Tanggu Truce
+@Second Italo-Ethiopian War|1935|1937|interstate|Africa|9,39
+A: Italy
+B: Ethiopia
+W: Fascist Italy's imperial expansion.
+O: Italy occupied Ethiopia until 1941; guerrilla resistance continued.
+1935-10-03 Invasion
+1936-05 Addis Ababa falls
+1937 Reprisal massacre in Addis Ababa
+@Spanish Civil War|1936|1939|civil|Europe|40,-4
+A: Republicans; with Soviet aid and International Brigades
+B: Nationalists under Franco; with Germany and Italy
+W: Deep political, social and regional divisions; military coup against the Republic.
+O: Franco's dictatorship.
+1936-07 Military uprising
+1937-04 Bombing of Guernica
+1938 Battle of the Ebro
+1939-04-01 Nationalists declare victory
+@Second Sino-Japanese War|1937|1945|interstate|Asia|32,115
+A: China (Nationalists and Communists); later Allied support
+B: Japan
+W: Japanese expansion in China.
+O: Japan surrendered; became part of World War II.
+1937-07-07 Marco Polo Bridge incident
+1937-12 Nanjing massacre
+1938 Wuhan falls; capital moves to Chongqing
+1939 Battles around Changsha begin
+1940 Hundred Regiments Offensive
+1944 Operation Ichi-Go
+1945-09 Japanese surrender
+@World War II|1939|1945|interstate|Global|50,20
+A: United Kingdom; France; Soviet Union (from 1941); United States (from 1941); China; Poland; Canada; Australia; India
+B: Germany; Italy (to 1943); Japan; Hungary; Romania; Bulgaria; Finland (co-belligerent)
+W: Axis expansionism, the unresolved settlement of 1919, economic crisis and failed appeasement.
+O: Allied victory; United Nations founded; the Holocaust and tens of millions dead.
+1939-09-01 Germany invades Poland
+1939-11 Winter War begins
+1940-05 Germany overruns France and the Low Countries
+1940-07 Battle of Britain
+1941-06-22 Germany invades the Soviet Union
+1941-12-07 Japan attacks Pearl Harbor
+1942-06 Midway
+1942-11 El Alamein and North African landings
+1943-02 German surrender at Stalingrad
+1943-07 Kursk; invasion of Sicily
+1944-06-06 D-Day
+1944-06 Soviet Operation Bagration
+1945-05-08 Germany surrenders
+1945-08 Atomic bombings; Soviet entry against Japan
+1945-09-02 Japan signs surrender
+@Macedonian Struggle and Ilinden Uprising|1903|1908|independence|Europe|41,21.4
+A: Macedonian and Bulgarian revolutionaries; Greek and Serbian bands
+B: Ottoman Empire
+W: Rival national claims to Ottoman Macedonia and resistance to Ottoman rule.
+O: Uprising crushed; fighting paused after the 1908 Young Turk Revolution.
+1903-08 Ilinden Uprising
+1904 Rival armed bands multiply
+1908-07 Young Turk Revolution
+@Herero and Nama War and genocide|1904|1908|independence|Africa|-22,17
+A: German Empire
+B: Herero; Nama
+W: Land seizure and abuses under German colonial rule.
+O: German forces committed genocide against the Herero and Nama.
+1904-01 Herero uprising
+1904-10 Extermination order; Nama rise
+1905 Concentration camps in use
+1907 Germany declares the war over
+1908 Camps closed
+@Maji Maji Rebellion|1905|1907|independence|Africa|-9,37
+A: German Empire
+B: Peoples of southern German East Africa
+W: Forced cotton cultivation, taxes and colonial violence.
+O: Rebellion crushed, followed by mass famine.
+1905-07 Uprising begins
+1906 Scorched-earth suppression
+1907 Resistance ends
+@Persian Constitutional Revolution|1905|1911|civil|Middle East|35.7,51.4
+A: Constitutionalists
+B: Qajar royalists; Russian Empire intervention
+W: Demand for constitutional limits on royal power and foreign influence.
+O: Parliament suspended in 1911 after Russian pressure.
+1906-08 Shah grants a constitution
+1908-06 Parliament shelled
+1909-07 Constitutionalists take Tehran
+1911 Russian ultimatum and intervention
+@French and Spanish conquest of Morocco|1907|1912|intervention|Africa|32,-6
+A: France; Spain
+B: Moroccan forces
+W: Colonial expansion, justified by unrest and attacks on Europeans.
+O: French and Spanish protectorates.
+1907 Occupation of Oujda and Casablanca
+1909 Spanish campaign near Melilla
+1911 Agadir crisis
+1912-03 Treaty of Fez
