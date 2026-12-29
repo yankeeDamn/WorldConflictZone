@@ -12,6 +12,7 @@
   const heat = L.heatLayer([], { radius: 28, blur: 20, maxZoom: 6 });
   const markerLayer = L.layerGroup();
   const relationshipLayer = L.layerGroup().addTo(atlas);
+  const arcLayer = L.layerGroup().addTo(atlas);
   const shapeLayer = L.geoJSON(COUNTRIES.features, {
     style: { color: '#5d7fa2', weight: 0.45, fillOpacity: 0.025 },
     onEachFeature: (feature, layer) => {
@@ -75,7 +76,7 @@
       '<button data-atlas-action="year" data-year="'+state.year+'">Jump to Year</button></div>';
   }
   function buildArcs(list) {
-    relationshipLayer.clearLayers();
+    arcLayer.clearLayers();
     list.forEach(c => {
       const initiator = c.a.map(shapeNames).flat().map(n=>countryCenters[n]).find(Boolean);
       if (!initiator) return;
@@ -88,7 +89,7 @@
         points.push([u*u*initiator[0]+2*u*t*mid[0]+t*t*end[0],u*u*initiator[1]+2*u*t*mid[1]+t*t*end[1]]);
       }
       const air = /air|strike|bomb|missile|drone/i.test(c.type + ' ' + c.name);
-      L.polyline(points,{color:air?'#ff7c7c':'#ffc34a',weight:air?2.8:2.1,opacity:.82,dashArray:air?'2 7':'8 7',className:air?'atlas-air-arc':'atlas-ground-arc'}).addTo(relationshipLayer);
+      L.polyline(points,{color:air?'#ff7c7c':'#ffc34a',weight:air?2.8:2.1,opacity:.82,dashArray:air?'2 7':'8 7',className:air?'atlas-air-arc':'atlas-ground-arc'}).addTo(arcLayer);
     });
   }
   function refresh() {
@@ -197,7 +198,7 @@
   byId('atlasAutoFocus').addEventListener('change',e=>{autoFocus=e.target.checked;lastFocusYear=null;refresh();});
   byId('atlasBox').addEventListener('click',()=>setDrawMode(drawMode==='box'?'':'box'));
   byId('atlasRadius').addEventListener('click',()=>setDrawMode(drawMode==='radius'?'':'radius'));
-  byId('atlasRadiusSize').addEventListener('input',e=>{radiusMeters=Number(e.target.value)*1000;byId('atlasRadiusSize').nextElementSibling.textContent=e.target.value+' km';if(radius)radius.setRadius(radiusMeters);if(dragStart)applyAreaFilter(dragStart,radiusMeters);});
+  byId('atlasRadiusSize').addEventListener('input',e=>{radiusMeters=Number(e.target.value)*1000;byId('atlasRadiusSize').nextElementSibling.textContent=e.target.value+' km';if(radius){radius.setRadius(radiusMeters);applyAreaFilter(radius.getLatLng(),radiusMeters);}});
   byId('atlasClearArea').addEventListener('click',()=>{setDrawMode('');areaFilter=null;timelineRange=null;byId('atlasAreaStatus').textContent='No area filter active';refresh();});
   ['year','search','region','type','country'].forEach(id=>byId(id).addEventListener(id==='year'?'input':'change',()=>{if(id==='year')timelineRange=null;lastFocusYear=null;refresh();}));
   byId('histogram').addEventListener('pointerdown',e=>{
@@ -221,6 +222,7 @@
   ['search','region','type','country'].forEach(id=>{if(p.has(id))byId(id).value=p.get(id);});
   if(p.has('selected')) state.selected=Number(p.get('selected'));
   if(p.has('lat')&&p.has('lng')) atlas.setView([Number(p.get('lat')),Number(p.get('lng'))],Number(p.get('zoom'))||2,{animate:false});
+  if (location.hash.length > 1 && typeof render === 'function') render();
   atlas.on('moveend',syncHash);
   window.addEventListener('atlas:render',refresh);
   refresh();
