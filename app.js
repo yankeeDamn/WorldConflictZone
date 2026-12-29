@@ -140,7 +140,8 @@ function render() {
 
   renderDetails();
   renderGlobe(list);
-  history.replaceState(null, '', '#year=' + y);
+  window.dispatchEvent(new Event('atlas:render'));
+  if (window.syncAtlasHash) window.syncAtlasHash(); else history.replaceState(null, '', '#year=' + y);
 }
 
 function renderDetails() {
