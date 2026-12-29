@@ -28,6 +28,14 @@ O: outcome
 
 `data/src/events.json` holds individual attacks and operations from the original starter dataset, with their source links.
 
+Before committing event-data edits, run the structural validation checks:
+
+```bash
+python3 tools/test_events.py
+```
+
+The validator checks required fields, year indexes, duplicate year/title pairs, HTTPS source links, and date/year alignment warnings. Passing it does **not** independently verify historical claims or the contents of cited sources.
+
 ## Accuracy and limits
 
 - Data is current to 30 December 2026. It is **not exhaustive**, especially for internal conflicts.
