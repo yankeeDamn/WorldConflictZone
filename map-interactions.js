@@ -58,7 +58,6 @@
   });
   const activeInYear = c => c.start <= state.year && state.year <= (c.end == null ? maxYear : c.end);
   const current = () => CONFLICTS.filter(c => {
-    if (!activeInYear(c)) return false;
     const q = byId('search').value.trim().toLowerCase();
     const r = byId('region').value, t = byId('type').value, p = byId('country').value;
     const text = [c.name,c.type,c.region,c.why,c.outcome,...c.a,...c.b,...c.timeline.flat()].join(' ').toLowerCase();
