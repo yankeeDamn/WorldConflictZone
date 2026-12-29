@@ -73,7 +73,7 @@
       '<p>'+escHtml(c.a.join(', '))+' <b>→</b> '+escHtml(c.b.join(', '))+'</p>'+
       '<button data-atlas-action="compare" data-id="'+c.id+'">+ Compare</button> '+
       '<button data-atlas-action="initiator" data-id="'+c.id+'">Filter by Initiator</button> '+
-      '<button data-atlas-action="year" data-year="'+state.year+'">Jump to Year</button></div>';
+      '<button data-atlas-action="year" data-year="'+c.start+'">Jump to Year</button></div>';
   }
   function buildArcs(list) {
     arcLayer.clearLayers();
@@ -121,8 +121,10 @@
     const linked = [];
     CONFLICTS.filter(c=>activeInYear(c) && (c.a.concat(c.b).some(p=>shapeNames(p).includes(country)))).forEach(c=>{
       const involvedA = c.a.some(p=>shapeNames(p).includes(country));
-      const other = (involvedA ? c.b : c.a).map(shapeNames).flat();
-      other.forEach(n=>{ if(countryCenters[n]) linked.push({name:n,coords:countryCenters[n],type:involvedA?'target / opposing side':'initiator / opposing side',conflict:c.name}); });
+      const ownSide = (involvedA ? c.a : c.b).map(shapeNames).flat().filter(n=>n!==country);
+      const opposing = (involvedA ? c.b : c.a).map(shapeNames).flat();
+      ownSide.forEach(n=>{ if(countryCenters[n]) linked.push({name:n,coords:countryCenters[n],type:'ally / same side',conflict:c.name}); });
+      opposing.forEach(n=>{ if(countryCenters[n]) linked.push({name:n,coords:countryCenters[n],type:involvedA?'target / opposing side':'initiator / opposing side',conflict:c.name}); });
     });
     const unique = [...new Map(linked.map(x=>[x.name,x])).values()].slice(0,30);
     unique.forEach(item=>{
@@ -201,12 +203,14 @@
   byId('atlasRadiusSize').addEventListener('input',e=>{radiusMeters=Number(e.target.value)*1000;byId('atlasRadiusSize').nextElementSibling.textContent=e.target.value+' km';if(radius){radius.setRadius(radiusMeters);applyAreaFilter(radius.getLatLng(),radiusMeters);}});
   byId('atlasClearArea').addEventListener('click',()=>{setDrawMode('');areaFilter=null;timelineRange=null;byId('atlasAreaStatus').textContent='No area filter active';refresh();});
   ['year','search','region','type','country'].forEach(id=>byId(id).addEventListener(id==='year'?'input':'change',()=>{if(id==='year')timelineRange=null;lastFocusYear=null;refresh();}));
+  let suppressBarClick = false;
+  byId('histogram').addEventListener('click',e=>{if(suppressBarClick && e.target.tagName==='BUTTON'){e.preventDefault();e.stopPropagation();suppressBarClick=false;}},true);
   byId('histogram').addEventListener('pointerdown',e=>{
     if(e.target.tagName!=='BUTTON') return;
     const hist=byId('histogram'), startX=e.clientX, bars=[...hist.children], start=bars.indexOf(e.target);
     let end=start, selecting=true;
     const move=ev=>{const el=document.elementFromPoint(ev.clientX,ev.clientY);if(el&&el.parentElement===hist&&el.tagName==='BUTTON'){end=bars.indexOf(el);bars.forEach((b,i)=>b.classList.toggle('range-selected',i>=Math.min(start,end)&&i<=Math.max(start,end)));}};
-    const up=()=>{if(!selecting)return;selecting=false;window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);const lo=minYear+Math.min(start,end),hi=minYear+Math.max(start,end);timelineRange=[lo,hi];byId('year').value=lo;state.year=lo;byId('atlasAreaStatus').textContent='Timeline range selected: '+lo+'–'+hi+' · map shows conflicts overlapping this range';if(typeof setYear==='function')setYear(lo);refresh();};
+    const up=()=>{if(!selecting)return;selecting=false;window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);const lo=minYear+Math.min(start,end),hi=minYear+Math.max(start,end);suppressBarClick=start!==end;timelineRange=[lo,hi];byId('year').value=lo;state.year=lo;byId('atlasAreaStatus').textContent='Timeline range selected: '+lo+'–'+hi+' · map shows conflicts overlapping this range';if(typeof setYear==='function')setYear(lo);refresh();};
     window.addEventListener('pointermove',move);window.addEventListener('pointerup',up,{once:true});
   });
   window.addEventListener('hashchange',()=>{
