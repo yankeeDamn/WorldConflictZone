@@ -176,12 +176,13 @@ function renderGlobe(list) {
   const c = CONFLICTS[state.selected];
   globe.polygonCapColor(f => {
       const n = f.properties.name;
-      if (c?.shapesA.has(n)) return 'rgba(255,107,94,.85)';
-      if (c?.shapesB.has(n)) return 'rgba(67,183,255,.85)';
-      if (c?.host === n) return 'rgba(255,195,74,.7)';
-      return 'rgba(40,70,105,.75)';
+      if (c?.shapesA.has(n)) return 'rgba(255,111,104,.86)';
+      if (c?.shapesB.has(n)) return 'rgba(71,191,255,.86)';
+      if (c?.host === n) return 'rgba(255,209,102,.78)';
+      return 'rgba(30,58,91,.72)';
     })
-    .pointsData(list.map(x => ({ lat: x.lat, lng: x.lng, id: x.id, label: x.name, on: x.id === state.selected })));
+    .pointsData(list.map(x => ({ lat: x.lat, lng: x.lng, id: x.id, label: x.name, on: x.id === state.selected })))
+    .ringsData(c ? [{ lat: c.lat, lng: c.lng, maxRadius: 3.8, id: c.id }] : []);
 }
 
 function select(id, move) {
@@ -206,19 +207,51 @@ function initGlobe() {
   const el = $('globe');
   try {
     globe = Globe()(el)
-      .backgroundColor('#030a13').showAtmosphere(true).atmosphereColor('#3a9dff')
+      .backgroundColor('#030813')
+      .showAtmosphere(true).atmosphereColor('#378bd8').atmosphereAltitude(0.19)
       .width(el.clientWidth).height(el.clientHeight)
       .polygonsData(COUNTRIES.features)
-      .polygonSideColor(() => 'rgba(20,40,65,.6)').polygonStrokeColor(() => '#8fb3da')
+      .polygonSideColor(() => 'rgba(18,42,70,.72)')
+      .polygonStrokeColor(() => 'rgba(133,180,228,.62)')
       .polygonAltitude(0.008)
+      .polygonCapColor(() => 'rgba(40,70,105,.75)')
       .polygonLabel(f => esc(f.properties.name))
-      .pointLat('lat').pointLng('lng').pointAltitude(d => d.on ? 0.12 : 0.03)
-      .pointRadius(d => d.on ? 0.7 : 0.4).pointColor(d => d.on ? '#ffffff' : '#ffc34a')
+      .pointLat('lat').pointLng('lng')
+      .pointAltitude(d => d.on ? 0.15 : 0.035)
+      .pointRadius(d => d.on ? 0.78 : 0.42)
+      .pointColor(d => d.on ? '#ffffff' : '#ffd166')
       .pointLabel(d => esc(d.label))
+      .ringsData([])
+      .ringLat('lat').ringLng('lng')
+      .ringColor(() => t => `rgba(255,209,102,${1-t})`)
+      .ringMaxRadius('maxRadius').ringPropagationSpeed(1.6).ringRepeatPeriod(1500)
       .onPointClick(d => select(d.id, true));
-    globe.globeMaterial().color.set('#0d2a47');
-    globe.pointOfView({ lat: 25, lng: 30, altitude: 2.3 });
-    new ResizeObserver(() => globe.width(el.clientWidth).height(el.clientHeight)).observe(el);
+    globe.globeMaterial().color.set('#0b2440');
+    globe.globeMaterial().emissive.set('#061326');
+    globe.globeMaterial().emissiveIntensity = 0.24;
+    globe.pointOfView({ lat: 22, lng: 18, altitude: 2.25 }, 0);
+    const controls = globe.controls();
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    $('globeRotate').addEventListener('click', () => {
+      controls.autoRotate = !controls.autoRotate;
+      controls.autoRotateSpeed = 0.42;
+      $('globeRotate').setAttribute('aria-pressed', String(controls.autoRotate));
+      $('globeRotate').textContent = controls.autoRotate ? 'Ⅱ Pause rotation' : '⟳ Auto-rotate';
+    });
+    $('globeHome').addEventListener('click', () => {
+      controls.autoRotate = false;
+      $('globeRotate').setAttribute('aria-pressed', 'false');
+      $('globeRotate').textContent = '⟳ Auto-rotate';
+      globe.pointOfView({ lat: 22, lng: 18, altitude: 2.25 }, 900);
+    });
+    const resize = () => {
+      if (!globe) return;
+      globe.width(Math.max(1, el.clientWidth)).height(Math.max(1, el.clientHeight));
+    };
+    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(el);
+    else window.addEventListener('resize', resize, { passive: true });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) controls.autoRotate = false;
   } catch (err) {
     globe = null;
     el.innerHTML = '<p class="empty" style="padding:16px">The 3D globe could not load (it needs WebGL and a connection to cdn.jsdelivr.net). Everything else still works.</p>';
