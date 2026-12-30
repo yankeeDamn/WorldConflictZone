@@ -60,7 +60,7 @@
   const current = () => CONFLICTS.filter(c => {
     const q = byId('search').value.trim().toLowerCase();
     const r = byId('region').value, t = byId('type').value, p = byId('country').value;
-    const text = [c.name,c.type,c.region,c.why,c.outcome,...c.a,...c.b,...c.timeline.flat()].join(' ').toLowerCase();
+    const text = [c.name,c.type,c.region,c.why,c.outcome,...c.a,...c.b,...c.timeline.map(([d,t])=>d+' '+t)].join(' ').toLowerCase();
     const yearMatch = timelineRange ? c.start <= timelineRange[1] && (c.end == null ? maxYear : c.end) >= timelineRange[0] : activeInYear(c);
     return yearMatch && (!q || text.includes(q)) && (!r || c.region === r) && (!t || c.type === t) &&
       (!p || c.shapesA.has(p) || c.shapesB.has(p) || c.host === p) && (!areaFilter || areaFilter(c));
