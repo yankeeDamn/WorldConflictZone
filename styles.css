@@ -196,6 +196,75 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 }
 
 
+/* Globe + Leaflet usability polish: visual-only overrides; existing IDs and behavior stay intact. */
+.globe-shell{isolation:isolate}
+#globe{position:relative;touch-action:pan-y;contain:layout paint}
+#globe canvas{display:block;max-width:100%;outline:none}
+.globe-toolbar h2{font-size:clamp(16px,1.3vw,20px)}
+.globe-actions button{min-height:42px;padding-inline:13px}
+.globe-actions button:focus-visible,.leaflet-controls button:focus-visible{outline-offset:2px}
+.legend{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--muted)}
+.legend i{flex:0 0 10px;width:10px;height:10px;border-radius:3px;display:inline-block;margin-left:5px}
+.legend i.m{border-radius:50%}
+.leaflet-panel{overflow:hidden}
+.leaflet-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.leaflet-heading span{color:var(--muted);font-size:12px}
+.leaflet-controls{display:flex;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.leaflet-controls label{display:flex;align-items:center;gap:8px;min-height:42px;font-size:12px;color:#c7d7eb}
+.leaflet-controls input[type=checkbox]{width:18px;height:18px;flex:0 0 auto;accent-color:#62b6ff}
+.leaflet-controls .radius-control{flex:1 1 210px;gap:10px}
+.radius-control output{white-space:nowrap;color:#e6f2ff;font-variant-numeric:tabular-nums}
+#atlasMap{position:relative;overflow:hidden;border:1px solid rgba(145,181,225,.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04);background:#b6d9e4;touch-action:pan-x pan-y}
+#atlasMap .leaflet-control-zoom{border:1px solid rgba(22,45,68,.3);border-radius:9px;overflow:hidden;box-shadow:0 4px 16px rgba(3,12,24,.2)}
+#atlasMap .leaflet-control-zoom a{width:38px;height:38px;line-height:36px;font-size:23px;color:#142b40;background:rgba(255,255,255,.96)}
+#atlasMap .leaflet-control-attribution{font-size:10px;line-height:1.4;background:rgba(255,255,255,.9);border-radius:5px 0 0 0;padding:2px 5px}
+#atlasMap .leaflet-popup-content-wrapper{border:1px solid rgba(100,145,190,.25);border-radius:12px;background:#0b192a;color:#edf5ff}
+#atlasMap .leaflet-popup-tip{background:#0b192a}
+#atlasMap .leaflet-popup-content{margin:12px;min-width:180px;max-width:260px}
+.atlas-popup b{display:block;font-size:14px;line-height:1.35;margin-bottom:5px}
+.atlas-popup small{display:block;color:#9fb4cd;line-height:1.5}
+.atlas-popup p{line-height:1.5}
+.atlas-popup button{min-height:38px;margin:3px 3px 2px 0;padding:7px 9px;font-size:11px}
+#atlasMap .marker-cluster{border-radius:50%;background:rgba(104,220,119,.24);border:1px solid rgba(104,220,119,.5)}
+#atlasMap .marker-cluster div{width:calc(100% - 10px);height:calc(100% - 10px);margin:4px;border-radius:50%;background:rgba(94,204,105,.78);color:#fff;font-weight:700;line-height:32px}
+.map-status{font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+@media(max-width:640px){
+  .globe-toolbar{gap:10px}
+  .globe-toolbar>div:first-child{min-width:0}
+  .globe-toolbar p{font-size:12px;line-height:1.45}
+  .globe-actions{gap:8px}
+  .globe-actions button{min-height:44px;font-size:12px}
+  #globe{width:100%;height:clamp(310px,44svh,390px);min-height:300px}
+  .globe-foot{align-items:flex-start;gap:6px 12px;font-size:10px;line-height:1.5}
+  .legend{font-size:12px;gap:5px 7px;margin:10px 3px 0}
+  .leaflet-panel{margin-top:12px;padding:12px}
+  .leaflet-heading{display:block;margin-bottom:10px}
+  .leaflet-heading h2{margin-bottom:4px;font-size:16px}
+  .leaflet-heading span{font-size:11px}
+  .leaflet-controls{gap:7px;margin-bottom:10px}
+  .leaflet-controls label{min-height:46px;padding:8px 9px;font-size:12px;line-height:1.35}
+  .leaflet-controls button{min-height:44px;font-size:12px;padding:9px}
+  .leaflet-controls .radius-control{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(70px,1fr) auto;align-items:center}
+  .radius-control input[type=range]{width:100%;min-width:0}
+  #atlasMap{height:clamp(320px,48svh,430px);min-height:300px;border-radius:11px}
+  #atlasMap .leaflet-control-zoom a{width:42px;height:42px;line-height:40px}
+  #atlasMap .leaflet-popup-content{margin:10px;min-width:0;max-width:min(240px,65vw)}
+  .atlas-popup button{min-height:42px;font-size:12px}
+  #atlasMap .leaflet-control-attribution{max-width:80%;font-size:9px}
+  .map-status{font-size:12px;margin:9px 0 0}
+}
+@media(max-width:380px){
+  #globe{height:300px;min-height:280px}
+  .globe-toolbar{padding:11px}
+  .globe-actions button{padding:7px 5px;font-size:11px}
+  .leaflet-controls{grid-template-columns:1fr}
+  .leaflet-controls .radius-control{grid-column:auto}
+  #atlasMap{height:310px;min-height:280px}
+}
+@media(prefers-reduced-motion:reduce){
+  .atlas-marker{animation:none}
+}
+
 /* Historical conflict playbook */
 #details{overflow-wrap:anywhere}
 .playbook-topline{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
