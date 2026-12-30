@@ -34,6 +34,7 @@
 </section>
 
 
+<section id="atlasExperience" class="atlas-experience" aria-label="Unified conflict overview dashboard">
 <section class="globe-feature-stage" aria-label="Featured interactive 3D conflict globe">
 <section class="globe-shell" aria-label="3D conflict globe">
   <div class="globe-toolbar"><div><span class="eyebrow">GLOBAL OVERVIEW · 1900–2026</span><h2>3D Conflict Globe</h2><p>Animated conflict activity · Select a glowing point for the historical playbook</p></div><div class="globe-actions"><button id="globeRotate" type="button" aria-pressed="false">⟳ Auto-rotate</button><button id="globeLinks" type="button" aria-pressed="true">⇄ Party links</button><button id="globeAttacks" type="button" aria-pressed="true">➶ Attack arrows</button><button id="globeHeat" type="button" aria-pressed="false">▦ War heat</button><button id="globeFull" type="button">⛶ Full screen</button><button id="globeLabels" type="button" aria-pressed="true">Aa Labels</button><button id="globeHome" type="button">⌖ Reset view</button></div></div>
@@ -68,13 +69,6 @@
   </section>
 </section>
 
-<main>
-  <section class="list">
-    <h2>Conflicts active in <span class="y"></span></h2>
-    <div id="conflictList"></div>
-    <h2>Recorded attacks and operations in <span class="y"></span></h2>
-    <div id="eventList"></div>
-  </section>
   <section class="mapCol">
     <p class="legend"><i class="a"></i>Side A <i class="b"></i>Side B <i class="m"></i>Where it was fought · Borders are present-day</p>
     <section class="leaflet-panel" aria-label="Interactive conflict map">
@@ -91,6 +85,15 @@
       <p id="atlasAreaStatus" class="map-status" aria-live="polite">No area filter active</p>
       <p id="atlasCompareStatus" class="map-status" aria-live="polite">Use + Compare in a marker popup to build a comparison list.</p>
     </section>
+  </section>
+</section>
+
+<main>
+  <section class="list">
+    <h2>Conflicts active in <span class="y"></span></h2>
+    <div id="conflictList"></div>
+    <h2>Recorded attacks and operations in <span class="y"></span></h2>
+    <div id="eventList"></div>
   </section>
   <aside id="details" aria-live="polite"></aside>
 </main>

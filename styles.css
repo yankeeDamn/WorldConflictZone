@@ -543,3 +543,64 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
   .globe-feature-stage .globe-actions button{font-size:10px;padding:6px 4px}
   .analytics-dashboard .metric-grid{grid-template-columns:1fr 1fr}
 }
+
+
+/* Unified experience: one dashboard for globe, situation analytics, historical patterns, and 2D map. */
+.atlas-experience{
+  margin:clamp(12px,1.8vw,22px) clamp(8px,1.5vw,20px);
+  padding:clamp(8px,1.2vw,14px);
+  border:1px solid rgba(94,159,226,.2);
+  border-radius:24px;
+  background:linear-gradient(155deg,rgba(10,24,42,.7),rgba(3,10,20,.62));
+  box-shadow:0 20px 58px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.025);
+  display:flex;
+  flex-direction:column;
+  gap:clamp(12px,1.6vw,20px);
+}
+.atlas-experience .globe-feature-stage{margin:0}
+.atlas-experience .analytics-dashboard{margin:0;width:100%}
+.atlas-experience .mapCol{order:0;min-width:0;width:100%;margin:0}
+.atlas-experience .leaflet-panel{margin:0}
+.atlas-experience .leaflet-heading h2{font-size:clamp(20px,2vw,26px)}
+.atlas-experience .leaflet-heading span{font-size:12px}
+.atlas-experience .map-status{font-size:12px;line-height:1.55}
+.atlas-experience .historical-analytics,
+.atlas-experience .current-situation{scroll-margin-top:12px}
+.situation-summary{max-width:800px;margin:6px 0 0;color:#b7cbe2;font-size:12px;line-height:1.65}
+.atlas-experience .data-caveat{line-height:1.65}
+.atlas-experience .analytics-grid{align-items:stretch}
+.atlas-experience .dashboard-card{min-width:0}
+.atlas-experience #atlasMap{height:clamp(360px,55vh,650px);min-height:320px}
+.atlas-experience .leaflet-controls label{min-height:42px}
+.atlas-experience .source-checks a{display:block;line-height:1.5}
+@media(min-width:1101px){
+  .atlas-experience .globe-feature-stage #globe{height:clamp(500px,68vh,790px)}
+  .atlas-experience .situation-columns{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+  .atlas-experience .analytics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .atlas-experience{margin:9px 8px;padding:7px;border-radius:17px;gap:10px}
+  .atlas-experience .globe-feature-stage #globe{height:clamp(340px,53svh,480px);min-height:320px}
+  .atlas-experience .analytics-dashboard{padding:10px;border-radius:13px}
+  .atlas-experience .dashboard-heading{gap:8px}
+  .atlas-experience .metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .atlas-experience .metric-card{padding:10px;overflow-wrap:anywhere}
+  .atlas-experience .metric-card strong{font-size:clamp(23px,7vw,29px)}
+  .atlas-experience .situation-columns,.atlas-experience .analytics-grid{grid-template-columns:minmax(0,1fr);gap:9px}
+  .atlas-experience .section-heading{align-items:flex-start}
+  .atlas-experience .leaflet-panel{padding:10px;border-radius:13px}
+  .atlas-experience .leaflet-heading{display:block}
+  .atlas-experience .leaflet-heading h2{font-size:19px}
+  .atlas-experience .leaflet-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .atlas-experience .leaflet-controls label{min-width:0;min-height:44px;padding:8px;align-items:center}
+  .atlas-experience .leaflet-controls button{min-width:0;min-height:44px;width:100%;font-size:11px;padding:7px}
+  .atlas-experience .leaflet-controls .radius-control{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(50px,1fr) auto}
+  .atlas-experience .radius-control input{width:100%;min-width:0}
+  .atlas-experience #atlasMap{height:clamp(340px,52svh,470px);min-height:320px}
+}
+@media(max-width:380px){
+  .atlas-experience .globe-feature-stage #globe{height:320px;min-height:300px}
+  .atlas-experience .leaflet-controls{grid-template-columns:1fr}
+  .atlas-experience .leaflet-controls .radius-control{grid-column:auto}
+  .atlas-experience .metric-card strong{font-size:23px}
+}
