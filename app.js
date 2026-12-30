@@ -170,6 +170,38 @@ function render() {
   if (window.syncAtlasHash) window.syncAtlasHash(); else history.replaceState(null, '', '#year=' + y);
 }
 
+function renderHistoricalGallery(conflict, year) {
+  const images = HISTORICAL_IMAGES.filter(item => item.conflict === conflict.name);
+  if (!images.length) {
+    return `<section class="playbook-section historical-gallery-section">
+      <h4><span class="playbook-step">05</span> Historical photographs</h4>
+      <p class="historical-gallery-empty">No verified archival photographs have been curated for this conflict yet. Image coverage will expand as sources are reviewed.</p>
+    </section>`;
+  }
+  const exact = images.filter(item => item.year === year);
+  const chosen = (exact.length ? exact : [...images].sort((a, b) => Math.abs(a.year - year) - Math.abs(b.year - year))).slice(0, 3);
+  const yearNote = exact.length
+    ? `Photographs dated to ${year}.`
+    : `Closest sourced archive image(s) for this conflict; they are dated separately and are not necessarily photographs of events in ${year}.`;
+  return `<section class="playbook-section historical-gallery-section">
+    <h4><span class="playbook-step">05</span> Historical photographs</h4>
+    <p class="historical-gallery-intro">${yearNote} Open each source record for full cataloguing and rights information.</p>
+    <div class="historical-image-grid">${chosen.map(item => `<article class="historical-image-card">
+      <a class="historical-image-open" href="${esc(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Open source record for ${esc(item.caption)}">
+        <img src="${esc(item.imageUrl)}" alt="${esc(item.caption)}" loading="lazy" decoding="async">
+      </a>
+      <div class="historical-image-copy">
+        <span class="historical-image-date">${esc(item.dateLabel)}</span>
+        <p>${esc(item.caption)}</p>
+        <small>Credit: ${esc(item.creator)}</small>
+        <small>Rights: ${esc(item.rights)}</small>
+        <a href="${esc(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">View archive record ↗</a>
+      </div>
+    </article>`).join('')}</div>
+    <p class="historical-gallery-caveat">Images illustrate the named conflict and their own recorded dates; they do not independently verify every event or the atlas's narrative.</p>
+  </section>`;
+}
+
 function renderDetails() {
   const c = CONFLICTS[state.selected];
   if (!c) {
@@ -188,6 +220,7 @@ function renderDetails() {
     <h3 class="playbook-title">${esc(c.name)}</h3>
     <div class="playbook-meta"><span>${span(c)}</span><span>${esc(c.region)}</span><span>${esc(c.type)}</span></div>
     <div class="playbook-year-focus"><div><span class="eyebrow">YEAR IN FOCUS</span><strong>${y}</strong></div><div class="playbook-focus-copy">${now.length ? `${now.length} recorded milestone${now.length === 1 ? '' : 's'} for this conflict in ${y}.` : `No dated milestone is indexed for this conflict in ${y}.`}</div></div>
+    ${renderHistoricalGallery(c, y)}
     <section class="playbook-section">
       <h4><span class="playbook-step">01</span> Parties involved</h4>
       <p class="playbook-intro">The sides below follow the atlas record; non-state groups and historical entities may not correspond directly to modern countries.</p>
