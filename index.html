@@ -33,6 +33,31 @@
   </div>
 </section>
 
+
+<section id="situationDashboard" class="analytics-dashboard" aria-label="Current situation and historical analytics">
+  <div class="dashboard-heading">
+    <div><span class="eyebrow">AT A GLANCE</span><h2>Conflict situation &amp; analytics</h2><p>Understand the atlas snapshot first, then explore patterns across the historical record.</p></div>
+    <span id="dashboardYearBadge" class="snapshot-badge">Atlas snapshot · 2026</span>
+  </div>
+  <section class="current-situation" aria-labelledby="currentSituationTitle">
+    <div class="section-heading"><div><span class="eyebrow">LATEST INDEXED YEAR</span><h3 id="currentSituationTitle">Current situation in the atlas</h3></div><span id="situationDate" class="snapshot-date">Dataset year: 2026</span></div>
+    <div class="data-caveat"><strong>Important:</strong> This is a snapshot of the atlas dataset, not a live conflict feed. “Active” means the conflict record covers the selected year; it does not independently confirm conditions on the ground today. Recent operations below link to the sources recorded with each entry.</div>
+    <div id="situationMetrics" class="metric-grid" aria-live="polite"></div>
+    <div class="situation-columns">
+      <section class="dashboard-card"><div class="section-heading"><h4>Where conflicts are recorded</h4><span>Selected year &amp; filters</span></div><div id="regionBreakdown" class="bar-list"></div></section>
+      <section class="dashboard-card"><div class="section-heading"><h4>Recent indexed operations</h4><span id="recentOperationsYear">Latest dataset year</span></div><div id="recentOperations" class="recent-operations"></div><div class="source-checks"><strong>Cross-check current reporting</strong><p>These external sources are not imported into the atlas; check their own dates, coverage and methodology.</p><a href="https://acleddata.com/" target="_blank" rel="noopener noreferrer">ACLED · conflict event data and analysis ↗</a><a href="https://ucdp.uu.se/" target="_blank" rel="noopener noreferrer">UCDP · organized violence data ↗</a><a href="https://reliefweb.int/" target="_blank" rel="noopener noreferrer">ReliefWeb · humanitarian situation reports ↗</a></div></section>
+    </div>
+  </section>
+  <section class="historical-analytics" aria-labelledby="historicalAnalyticsTitle">
+    <div class="section-heading"><div><span class="eyebrow">PATTERNS OVER TIME</span><h3 id="historicalAnalyticsTitle">Historical analytics</h3></div><span class="meta">Updates with the year and conflict filters above</span></div>
+    <div class="analytics-grid">
+      <section class="dashboard-card"><div class="section-heading"><h4>Conflicts by type</h4><span id="typeBreakdownTotal"></span></div><div id="typeBreakdown" class="bar-list"></div></section>
+      <section class="dashboard-card"><div class="section-heading"><h4>Operations by action type</h4><span id="actionBreakdownTotal"></span></div><div id="actionBreakdown" class="bar-list"></div></section>
+    </div>
+    <p class="analytics-note">Counts represent records in this atlas, not all conflicts or military activity. A conflict can span many years, and country names/parties may be historically ambiguous. Rankings and charts should not be read as a definitive measure of responsibility, severity, or casualties.</p>
+  </section>
+</section>
+
 <main>
   <section class="list">
     <h2>Conflicts active in <span class="y"></span></h2>
@@ -86,5 +111,6 @@
 <script src="app.js"></script>
 <script src="map-interactions.js"></script>
 <script src="insights.js"></script>
+<script src="dashboard.js"></script>
 </body>
 </html>
