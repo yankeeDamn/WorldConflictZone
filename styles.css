@@ -445,3 +445,101 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .source-checks strong{font-size:11px;color:#dceaff}
 .source-checks p{margin:0 0 3px;color:var(--muted);font-size:10px;line-height:1.5}
 .source-checks a{font-size:11px;font-weight:650}
+
+
+/* Featured globe-first layout: make the 3D globe the visual entry point. */
+.globe-feature-stage{
+  position:relative;
+  margin:clamp(12px,2vw,24px) clamp(10px,1.6vw,20px) 0;
+  isolation:isolate;
+}
+.globe-feature-stage .globe-shell{
+  border-radius:24px;
+  border-color:rgba(94,174,255,.34);
+  background:
+    radial-gradient(ellipse at 50% 35%,rgba(31,112,190,.18),transparent 48%),
+    linear-gradient(145deg,rgba(8,22,41,.99),rgba(2,8,18,.99));
+  box-shadow:0 24px 75px rgba(0,0,0,.32),0 0 42px rgba(35,126,218,.08),inset 0 1px rgba(255,255,255,.04);
+}
+.globe-feature-stage .globe-toolbar{
+  padding:clamp(16px,2.4vw,28px) clamp(16px,2.8vw,32px) 15px;
+  background:linear-gradient(90deg,rgba(17,43,70,.68),rgba(5,16,30,.5));
+}
+.globe-feature-stage .globe-toolbar h2{
+  font-size:clamp(22px,2.5vw,34px);
+  letter-spacing:-.045em;
+  text-shadow:0 0 24px rgba(89,176,255,.16);
+}
+.globe-feature-stage .globe-toolbar p{font-size:clamp(12px,1vw,14px);max-width:560px}
+.globe-feature-stage .eyebrow{font-size:10px;color:#83c7ff}
+.globe-feature-stage .globe-actions{max-width:100%;justify-content:flex-end}
+.globe-feature-stage .globe-actions button{min-height:42px}
+.globe-feature-stage #globe{
+  height:clamp(480px,68vh,790px);
+  min-height:430px;
+  background:radial-gradient(ellipse at 50% 48%,#0a2340 0%,#04101f 48%,#020711 78%);
+}
+.globe-feature-stage .globe-scene{
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(25,99,165,.34),transparent 56%),
+    radial-gradient(ellipse at 50% 100%,rgba(17,55,94,.25),transparent 60%),
+    #020711;
+}
+.globe-feature-stage .globe-brief{padding:clamp(14px,2vw,24px)}
+.globe-feature-stage .globe-foot{padding:12px clamp(14px,2vw,24px);font-size:11px}
+.globe-feature-stage .globe-caveat{padding:10px clamp(14px,2vw,24px) 13px}
+.analytics-dashboard{
+  margin-top:clamp(12px,1.8vw,22px);
+  position:relative;
+}
+.analytics-dashboard .dashboard-heading{
+  padding:clamp(13px,1.8vw,22px);
+  margin:-2px 0 18px;
+  border:1px solid rgba(103,176,255,.18);
+  border-radius:15px;
+  background:linear-gradient(110deg,rgba(24,62,101,.32),rgba(9,22,39,.12));
+}
+.analytics-dashboard .dashboard-heading h2{font-size:clamp(21px,2.3vw,30px)}
+.analytics-dashboard .dashboard-heading p{max-width:720px;font-size:13px;line-height:1.6}
+.analytics-dashboard .current-situation{padding-top:4px}
+.analytics-dashboard .section-heading h3{font-size:clamp(18px,1.8vw,23px)}
+.analytics-dashboard .metric-grid{gap:12px}
+.analytics-dashboard .metric-card{
+  padding:clamp(13px,1.6vw,20px);
+  background:linear-gradient(145deg,rgba(17,40,66,.86),rgba(5,15,28,.82));
+  border-color:rgba(111,174,236,.22);
+  box-shadow:inset 0 1px rgba(255,255,255,.025);
+}
+.analytics-dashboard .metric-card strong{font-size:clamp(27px,3vw,39px);color:#f4f8ff}
+.analytics-dashboard .metric-card:first-child strong{color:#ffd982}
+.analytics-dashboard .metric-card:nth-child(2) strong{color:#86d8ff}
+.analytics-dashboard .data-caveat{font-size:12px}
+.analytics-dashboard .dashboard-card{padding:clamp(12px,1.5vw,18px)}
+@media(max-width:900px){
+  .globe-feature-stage{margin:10px 8px 0}
+  .globe-feature-stage #globe{height:clamp(390px,58svh,580px);min-height:360px}
+}
+@media(max-width:640px){
+  .globe-feature-stage{margin:9px 8px 0}
+  .globe-feature-stage .globe-shell{border-radius:16px}
+  .globe-feature-stage .globe-toolbar{padding:15px 13px 12px}
+  .globe-feature-stage .globe-toolbar h2{font-size:24px}
+  .globe-feature-stage .globe-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:7px}
+  .globe-feature-stage .globe-actions button{min-width:0;min-height:44px;font-size:11px;padding:7px}
+  .globe-feature-stage #globe{height:clamp(360px,54svh,480px);min-height:340px}
+  .globe-feature-stage .globe-overlay{left:8px;bottom:8px}
+  .globe-feature-stage .globe-counter{right:8px;bottom:52px}
+  .analytics-dashboard{margin:10px 8px;padding:11px}
+  .analytics-dashboard .dashboard-heading{padding:13px;border-radius:12px;margin-bottom:14px}
+  .analytics-dashboard .dashboard-heading h2{font-size:22px}
+  .analytics-dashboard .metric-grid{gap:8px}
+  .analytics-dashboard .metric-card{padding:11px}
+  .analytics-dashboard .metric-card strong{font-size:26px}
+  .analytics-dashboard .snapshot-badge{font-size:10px}
+}
+@media(max-width:380px){
+  .globe-feature-stage #globe{height:330px;min-height:320px}
+  .globe-feature-stage .globe-toolbar h2{font-size:22px}
+  .globe-feature-stage .globe-actions button{font-size:10px;padding:6px 4px}
+  .analytics-dashboard .metric-grid{grid-template-columns:1fr 1fr}
+}

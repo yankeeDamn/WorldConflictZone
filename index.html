@@ -34,13 +34,23 @@
 </section>
 
 
+<section class="globe-feature-stage" aria-label="Featured interactive 3D conflict globe">
+<section class="globe-shell" aria-label="3D conflict globe">
+  <div class="globe-toolbar"><div><span class="eyebrow">GLOBAL OVERVIEW · 1900–2026</span><h2>3D Conflict Globe</h2><p>Animated conflict activity · Select a glowing point for the historical playbook</p></div><div class="globe-actions"><button id="globeRotate" type="button" aria-pressed="false">⟳ Auto-rotate</button><button id="globeLinks" type="button" aria-pressed="true">⇄ Party links</button><button id="globeAttacks" type="button" aria-pressed="true">➶ Attack arrows</button><button id="globeHeat" type="button" aria-pressed="false">▦ War heat</button><button id="globeFull" type="button">⛶ Full screen</button><button id="globeLabels" type="button" aria-pressed="true">Aa Labels</button><button id="globeHome" type="button">⌖ Reset view</button></div></div>
+  <div class="globe-scene"><div id="globe"></div><div id="globeLegend" class="globe-overlay" aria-hidden="true"><span><i class="legend-dot side-a-dot"></i>Side A</span><span><i class="legend-dot side-b-dot"></i>Side B</span><span><i class="legend-dot location-dot"></i>Conflict location</span></div><div id="globeCounter" class="globe-counter">Loading conflict activity…</div></div>
+  <section id="globeBrief" class="globe-brief" aria-live="polite"><span class="eyebrow">SELECTED CONFLICT</span><p>Choose a conflict point or a record from the list to inspect its parties, cause and aftermath.</p></section>
+  <div class="globe-foot"><span><i class="status-dot"></i> Year-synced · animated activity</span><span>Drag to rotate · Scroll or pinch to zoom</span></div>
+  <p class="globe-caveat">Party links are schematic visual associations, not verified attack routes. Locations are approximate; causes and outcomes reflect the atlas notes. See dated operation records and their source links below.</p>
+</section>
+</section>
+
 <section id="situationDashboard" class="analytics-dashboard" aria-label="Current situation and historical analytics">
   <div class="dashboard-heading">
     <div><span class="eyebrow">AT A GLANCE</span><h2>Conflict situation &amp; analytics</h2><p>Understand the atlas snapshot first, then explore patterns across the historical record.</p></div>
     <span id="dashboardYearBadge" class="snapshot-badge">Atlas snapshot · 2026</span>
   </div>
   <section class="current-situation" aria-labelledby="currentSituationTitle">
-    <div class="section-heading"><div><span class="eyebrow">LATEST INDEXED YEAR</span><h3 id="currentSituationTitle">Current situation in the atlas</h3></div><span id="situationDate" class="snapshot-date">Dataset year: 2026</span></div>
+    <div class="section-heading"><div><span class="eyebrow">SELECTED YEAR SNAPSHOT</span><h3 id="currentSituationTitle">Current situation in the atlas</h3><p id="situationSummary" class="situation-summary">Summary of the selected year in the atlas dataset.</p></div><span id="situationDate" class="snapshot-date">Dataset year: 2026</span></div>
     <div class="data-caveat"><strong>Important:</strong> This is a snapshot of the atlas dataset, not a live conflict feed. “Active” means the conflict record covers the selected year; it does not independently confirm conditions on the ground today. Recent operations below link to the sources recorded with each entry.</div>
     <div id="situationMetrics" class="metric-grid" aria-live="polite"></div>
     <div class="situation-columns">
@@ -66,13 +76,6 @@
     <div id="eventList"></div>
   </section>
   <section class="mapCol">
-    <section class="globe-shell" aria-label="3D conflict globe">
-      <div class="globe-toolbar"><div><span class="eyebrow">GLOBAL OVERVIEW · 1900–2026</span><h2>3D Conflict Globe</h2><p>Animated conflict activity · Select a glowing point for the historical playbook</p></div><div class="globe-actions"><button id="globeRotate" type="button" aria-pressed="false">⟳ Auto-rotate</button><button id="globeLinks" type="button" aria-pressed="true">⇄ Party links</button><button id="globeAttacks" type="button" aria-pressed="true">➶ Attack arrows</button><button id="globeHeat" type="button" aria-pressed="false">▦ War heat</button><button id="globeFull" type="button">⛶ Full screen</button><button id="globeLabels" type="button" aria-pressed="true">Aa Labels</button><button id="globeHome" type="button">⌖ Reset view</button></div></div>
-      <div class="globe-scene"><div id="globe"></div><div id="globeLegend" class="globe-overlay" aria-hidden="true"><span><i class="legend-dot side-a-dot"></i>Side A</span><span><i class="legend-dot side-b-dot"></i>Side B</span><span><i class="legend-dot location-dot"></i>Conflict location</span></div><div id="globeCounter" class="globe-counter">Loading conflict activity…</div></div>
-      <section id="globeBrief" class="globe-brief" aria-live="polite"><span class="eyebrow">SELECTED CONFLICT</span><p>Choose a conflict point or a record from the list to inspect its parties, cause and aftermath.</p></section>
-      <div class="globe-foot"><span><i class="status-dot"></i> Year-synced · animated activity</span><span>Drag to rotate · Scroll or pinch to zoom</span></div>
-      <p class="globe-caveat">Party links are schematic visual associations, not verified attack routes. Locations are approximate; causes and outcomes reflect the atlas notes. See dated operation records and their source links below.</p>
-    </section>
     <p class="legend"><i class="a"></i>Side A <i class="b"></i>Side B <i class="m"></i>Where it was fought · Borders are present-day</p>
     <section class="leaflet-panel" aria-label="Interactive conflict map">
       <div class="leaflet-heading"><h2>Interactive conflict map</h2><span>Synced to selected year and filters</span></div>
