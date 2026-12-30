@@ -150,14 +150,7 @@ function render() {
     </article>`;
   }).join('') || '<p class="empty">No separate incident recorded for this year. This means no matching incident is currently indexed, not that no military action occurred.</p>';
 
-  const counts = [...$('histogram').children];
-  const data = counts.map((_, i) => CONFLICTS.filter(c => active(c, MIN + i) && matches(c)).length);
-  const top = Math.max(1, ...data);
-  counts.forEach((bar, i) => {
-    bar.style.height = Math.max(4, data[i] / top * 100) + '%';
-    bar.title = `${MIN + i}: ${data[i]} conflicts`;
-    bar.classList.toggle('on', MIN + i === y);
-  });
+  renderYearGraph();
 
   renderDetails();
   renderGlobe(list);
@@ -368,13 +361,38 @@ function fill(id, values) {
 fill('region', [...new Set(CONFLICTS.map(c => c.region))].sort());
 fill('type', [...new Set(CONFLICTS.map(c => c.type))].sort());
 fill('country', [...new Set(CONFLICTS.flatMap(c => [...c.shapesA, ...c.shapesB, c.host].filter(Boolean)))].sort());
-for (let y = MIN; y <= MAX; y++) {
-  const bar = document.createElement('button');
-  bar.tabIndex = -1;
-  bar.setAttribute('aria-label', String(y));
-  bar.onclick = () => { stop(); setYear(y); };
-  $('histogram').append(bar);
+function renderYearGraph() {
+  const svg = $('yearGraph');
+  if (!svg) return;
+  const W = 1000, H = 150, left = 12, right = 12, top = 12, bottom = 28;
+  const years = Array.from({length: MAX - MIN + 1}, (_, i) => MIN + i);
+  const values = years.map(year => CONFLICTS.filter(c => active(c, year) && matches(c)).length);
+  const max = Math.max(1, ...values);
+  const x = i => left + i * (W - left - right) / (years.length - 1);
+  const y = value => H - bottom - value / max * (H - top - bottom);
+  const points = values.map((v, i) => [x(i), y(v)]);
+  const line = points.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(2) + ',' + p[1].toFixed(2)).join(' ');
+  const area = line + ' L ' + x(years.length - 1) + ',' + (H-bottom) + ' L ' + x(0) + ',' + (H-bottom) + ' Z';
+  const grid = [0, .25, .5, .75, 1].map(r => {
+    const gy = H - bottom - r * (H - top - bottom);
+    return '<line x1="' + left + '" y1="' + gy + '" x2="' + (W-right) + '" y2="' + gy + '" />';
+  }).join('');
+  const currentIndex = state.year - MIN, cx = x(currentIndex);
+  $('yearGraphGrid').innerHTML = grid;
+  $('yearGraphArea').setAttribute('d', area);
+  $('yearGraphLine').setAttribute('d', line);
+  $('yearGraphPoints').innerHTML = points.map((p, i) =>
+    i % 4 === 0 || i === currentIndex
+      ? '<circle class="' + (i === currentIndex ? 'current' : '') + '" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (i === currentIndex ? 4.5 : 2) + '" data-year="' + years[i] + '"><title>' + years[i] + ': ' + values[i] + ' active conflicts</title></circle>'
+      : '').join('');
+  $('yearGraphCursor').setAttribute('x1', cx); $('yearGraphCursor').setAttribute('x2', cx);
+  $('graphSummary').textContent = values[currentIndex] + ' active conflicts in ' + state.year + ' · tap graph to change year';
 }
+$('yearGraph').addEventListener('click', event => {
+  const rect = $('yearGraph').getBoundingClientRect();
+  const ratio = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+  stop(); setYear(MIN + Math.round(ratio * (MAX - MIN)));
+});
 ['search', 'region', 'type', 'country'].forEach(id => $(id).addEventListener('input', render));
 $('reset').onclick = () => { ['search', 'region', 'type', 'country'].forEach(id => $(id).value = ''); render(); };
 $('year').addEventListener('input', e => { stop(); setYear(+e.target.value); });
