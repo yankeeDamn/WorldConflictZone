@@ -50,6 +50,27 @@ EVENTS.forEach(e => { e.text = Object.values(e).join(' ').toLowerCase(); });
 
 const state = { year: MAX, selected: null, play: null };
 let globe = null;
+let globeLinksOn = true;
+let globeLabelsOn = true;
+const countryAnchors = new Map();
+COUNTRIES.features.forEach(feature => {
+  const polygons = feature.geometry.type === 'Polygon'
+    ? [feature.geometry.coordinates]
+    : feature.geometry.coordinates;
+  // Use the exterior ring of the polygon with the most vertices as a schematic anchor.
+  let largest = null;
+  polygons.forEach(poly => {
+    const ring = poly[0];
+    if (ring && (!largest || ring.length > largest.length)) largest = ring;
+  });
+  if (largest?.length) {
+    const points = largest.slice(0, -1);
+    countryAnchors.set(feature.properties.name, {
+      lat: points.reduce((sum, p) => sum + p[1], 0) / points.length,
+      lng: points.reduce((sum, p) => sum + p[0], 0) / points.length
+    });
+  }
+});
 
 const endOf = c => c.end ?? MAX;
 const active = (c, y) => c.start <= y && y <= endOf(c);
@@ -190,17 +211,67 @@ function renderDetails() {
     <p><a href="https://en.wikipedia.org/w/index.php?search=${encodeURIComponent(c.name)}" target="_blank" rel="noopener noreferrer">Search references for this conflict ↗</a></p>`;
 }
 function renderGlobe(list) {
-  if (!globe) return;
   const c = CONFLICTS[state.selected];
+  const count = $('globeCounter');
+  if (count) count.textContent = `${list.length} active conflict${list.length === 1 ? '' : 's'} · ${state.year}`;
+  const brief = $('globeBrief');
+  if (brief) {
+    if (!c) {
+      brief.innerHTML = '<span class="eyebrow">SELECTED CONFLICT</span><p>Select a conflict to inspect its recorded parties, causes, turning points and aftermath.</p>';
+    } else {
+      const milestones = inYear(c, state.year);
+      brief.innerHTML = `<div class="globe-brief-head"><div><span class="eyebrow">HISTORICAL PLAYBOOK · YEAR IN FOCUS</span><h3>${esc(c.name)}</h3><p class="globe-brief-meta">${span(c)} · ${esc(c.region)} · ${esc(c.type)}</p></div><span class="globe-year-chip">${state.year}</span></div>
+        <div class="globe-parties"><div class="globe-party side-a"><span>Side A · atlas record</span><strong>${esc(c.a.join(', '))}</strong></div><div class="globe-party side-b"><span>Side B · atlas record</span><strong>${esc(c.b.join(', '))}</strong></div></div>
+        <div class="globe-context-grid"><section><span class="eyebrow">WHY IT HAPPENED</span><p>${esc(c.why)}</p></section><section><span class="eyebrow">OUTCOME & AFTERMATH</span><p>${esc(c.outcome)}</p></section></div>
+        <div class="globe-milestone">${milestones.length ? `<span class="eyebrow">RECORDED MILESTONE · ${state.year}</span><p>${esc(milestones.map(item => item[1]).join(' · '))}</p>` : `<span class="eyebrow">TIMELINE NOTE</span><p>No milestone for ${state.year} is recorded in this conflict's current atlas timeline.</p>`}</div>
+        <p class="globe-data-note">These are the atlas's condensed notes, not independently re-verified historical conclusions. Consult the full playbook and cited operation records below.</p>`;
+    }
+  }
+  if (!globe) return;
   globe.polygonCapColor(f => {
       const n = f.properties.name;
-      if (c?.shapesA.has(n)) return 'rgba(255,111,104,.86)';
-      if (c?.shapesB.has(n)) return 'rgba(71,191,255,.86)';
-      if (c?.host === n) return 'rgba(255,209,102,.78)';
-      return 'rgba(30,58,91,.72)';
+      if (c?.shapesA.has(n)) return 'rgba(255,111,104,.88)';
+      if (c?.shapesB.has(n)) return 'rgba(71,191,255,.88)';
+      if (c?.host === n) return 'rgba(255,209,102,.88)';
+      return 'rgba(24,48,77,.68)';
     })
-    .pointsData(list.map(x => ({ lat: x.lat, lng: x.lng, id: x.id, label: x.name, on: x.id === state.selected })))
-    .ringsData(c ? [{ lat: c.lat, lng: c.lng, maxRadius: 3.8, id: c.id }] : []);
+    .polygonAltitude(f => {
+      const n = f.properties.name;
+      return c && (c.shapesA.has(n) || c.shapesB.has(n) || c.host === n) ? 0.018 : 0.004;
+    })
+    .pointsData(list.map(x => ({ lat: x.lat, lng: x.lng, id: x.id, label: x.name, on: x.id === state.selected, type: x.type, start: x.start, end: x.end })))
+    .pointAltitude(d => d.on ? 0.18 : 0.035)
+    .pointRadius(d => d.on ? 0.78 : 0.34)
+    .pointColor(d => d.on ? '#fff3bd' : (d.type === 'interstate' || d.type === 'intervention' ? '#ff8378' : '#ffc85a'))
+    .pointLabel(d => {
+      const item = CONFLICTS[d.id];
+      return `<div class="globe-tooltip"><b>${esc(d.label)}</b><span>${d.start}–${d.end == null ? 'ongoing' : d.end} · ${esc(d.type)}</span><span><i class="tooltip-a">A</i> ${esc(item.a.join(', '))}</span><span><i class="tooltip-b">B</i> ${esc(item.b.join(', '))}</span><small>${esc(item.why)}</small><small>Click to open historical playbook</small></div>`;
+    })
+    .ringsData(list.map(item => ({ lat: item.lat, lng: item.lng, maxRadius: item.id === state.selected ? 5.8 : 1.8, id: item.id, selected: item.id === state.selected })))
+    .ringColor(d => t => d.selected ? `rgba(255,209,102,${(1-t)*0.9})` : `rgba(255,112,99,${(1-t)*0.32})`)
+    .ringPropagationSpeed( d => d.selected ? 1.8 : 0.65 )
+    .ringRepeatPeriod(d => d.selected ? 1250 : 2600);
+  const selectedRings = list.filter(item => item.id === state.selected);
+  // The globe API uses animated arcs for visual links only; these do not claim exact attack routes.
+  const partyLinks = c ? [
+    ...[...c.shapesA].map(name => ({ name, side: 'a', anchor: countryAnchors.get(name) })),
+    ...[...c.shapesB].map(name => ({ name, side: 'b', anchor: countryAnchors.get(name) }))
+  ].filter(item => item.anchor && !(item.anchor.lat === c.lat && item.anchor.lng === c.lng))
+    .slice(0, 8).map(item => ({
+      startLat: item.anchor.lat, startLng: item.anchor.lng, endLat: c.lat, endLng: c.lng,
+      side: item.side, party: item.name, conflict: c.name
+    })) : [];
+  globe.arcsData(globeLinksOn ? partyLinks : [])
+    .arcStartLat('startLat').arcStartLng('startLng').arcEndLat('endLat').arcEndLng('endLng')
+    .arcColor(d => d.side === 'a' ? ['rgba(255,116,110,.9)','rgba(255,116,110,.12)'] : ['rgba(84,191,255,.9)','rgba(84,191,255,.12)'])
+    .arcStroke(d => d.side === 'a' ? 0.7 : 0.55)
+    .arcAltitudeAutoScale(0.42).arcCurveResolution(48)
+    .arcDashLength(0.38).arcDashGap(0.2).arcDashInitialGap(d => d.side === 'a' ? 0.1 : 0.55)
+    .arcDashAnimateTime(d => d.side === 'a' ? 1600 : 2200);
+  globe.labelsData(globeLabelsOn && c ? [{ lat: c.lat, lng: c.lng, text: c.name }] : [])
+    .labelLat('lat').labelLng('lng').labelText('text')
+    .labelSize(1.25).labelDotRadius(0.32).labelAltitude(0.035)
+    .labelColor(() => 'rgba(255,244,208,.98)').labelResolution(2);
 }
 
 function select(id, move) {
@@ -240,9 +311,13 @@ function initGlobe() {
       .pointColor(d => d.on ? '#ffffff' : '#ffd166')
       .pointLabel(d => esc(d.label))
       .ringsData([])
-      .ringLat('lat').ringLng('lng')
+      .ringLat('lat').ringLng('lng').ringMaxRadius('maxRadius')
       .ringColor(() => t => `rgba(255,209,102,${1-t})`)
-      .ringMaxRadius('maxRadius').ringPropagationSpeed(1.6).ringRepeatPeriod(1500)
+      .ringPropagationSpeed(1.6).ringRepeatPeriod(1500)
+      .arcsData([]).arcStartLat('startLat').arcStartLng('startLng').arcEndLat('endLat').arcEndLng('endLng')
+      .arcColor(d => d.side === 'a' ? '#ff746e' : '#54bfff')
+      .arcDashLength(0.38).arcDashGap(0.2).arcDashAnimateTime(1800)
+      .labelsData([]).labelLat('lat').labelLng('lng').labelText('text')
       .onPointClick(d => select(d.id, true));
     globe.globeMaterial().color.set('#0b2440');
     globe.globeMaterial().emissive.set('#061326');
@@ -256,6 +331,16 @@ function initGlobe() {
       controls.autoRotateSpeed = 0.42;
       $('globeRotate').setAttribute('aria-pressed', String(controls.autoRotate));
       $('globeRotate').textContent = controls.autoRotate ? 'Ⅱ Pause rotation' : '⟳ Auto-rotate';
+    });
+    $('globeLinks').addEventListener('click', () => {
+      globeLinksOn = !globeLinksOn;
+      $('globeLinks').setAttribute('aria-pressed', String(globeLinksOn));
+      renderGlobe(CONFLICTS.filter(item => active(item, state.year) && matches(item)));
+    });
+    $('globeLabels').addEventListener('click', () => {
+      globeLabelsOn = !globeLabelsOn;
+      $('globeLabels').setAttribute('aria-pressed', String(globeLabelsOn));
+      renderGlobe(CONFLICTS.filter(item => active(item, state.year) && matches(item)));
     });
     $('globeHome').addEventListener('click', () => {
       controls.autoRotate = false;
