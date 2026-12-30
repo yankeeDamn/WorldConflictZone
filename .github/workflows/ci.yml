@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate atlas code and data
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check map-interactions.js
+          node --check data/data.js
+
+      - name: Validate event dataset
+        run: python3 tools/test_events.py
+
+      - name: Validate CSS and playbook hooks
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          css = Path("styles.css").read_text(encoding="utf-8")
+          depth = 0
+          quote = None
+          escaped = False
+          in_comment = False
+          i = 0
+
+          while i < len(css):
+              ch = css[i]
+              nxt = css[i + 1] if i + 1 < len(css) else ""
+
+              if in_comment:
+                  if ch == "*" and nxt == "/":
+                      in_comment = False
+                      i += 2
+                      continue
+              elif quote:
+                  if escaped:
+                      escaped = False
+                  elif ch == "\\":
+                      escaped = True
+                  elif ch == quote:
+                      quote = None
+              elif ch == "/" and nxt == "*":
+                  in_comment = True
+                  i += 2
+                  continue
+              elif ch in ("'", '"'):
+                  quote = ch
+              elif ch == "{":
+                  depth += 1
+              elif ch == "}":
+                  depth -= 1
+                  if depth < 0:
+                      raise SystemExit("FAIL: CSS has an unmatched closing brace.")
+              i += 1
+
+          if quote or in_comment or depth:
+              raise SystemExit("FAIL: CSS contains an unclosed string/comment or unbalanced braces.")
+
+          required = (".playbook-aftermath", ".playbook-sides", ".playbook-timeline")
+          missing = [selector for selector in required if selector not in css]
+          if missing:
+              raise SystemExit("FAIL: missing playbook styles: " + ", ".join(missing))
+
+          print("PASS: CSS nesting is balanced and historical-playbook styles are present.")
+          PY
