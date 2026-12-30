@@ -604,3 +604,28 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
   .atlas-experience .leaflet-controls .radius-control{grid-column:auto}
   .atlas-experience .metric-card strong{font-size:23px}
 }
+
+/* Year-by-year scenario and historical playbooks, placed directly after the globe. */
+.yearly-playbook{margin:0 clamp(10px,1.6vw,20px);padding:clamp(14px,2vw,24px);border:1px solid rgba(109,164,224,.24);border-radius:20px;background:linear-gradient(145deg,rgba(13,29,49,.97),rgba(5,13,25,.97));box-shadow:0 16px 42px rgba(0,0,0,.17);scroll-margin-top:12px}
+.yearly-playbook-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.yearly-playbook-heading h2{font-size:clamp(21px,2.2vw,29px);letter-spacing:-.035em;margin:4px 0}
+.yearly-playbook-heading p{margin:0;max-width:760px;color:var(--muted);font-size:12px;line-height:1.65}
+.year-scenario-summary{padding:14px;border:1px solid rgba(93,166,241,.2);border-radius:13px;background:linear-gradient(115deg,rgba(24,62,101,.26),rgba(5,15,28,.7));margin-bottom:14px}
+.year-scenario-summary>p{margin:8px 0 0;color:#c3d5e9;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+.year-scenario-summary>p strong{color:#f0f6ff}
+.scenario-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.scenario-metrics span{padding:9px 10px;border-radius:9px;background:rgba(2,10,20,.48);color:var(--muted);font-size:10px;line-height:1.45}
+.scenario-metrics strong{display:block;color:#fff;font-size:clamp(18px,2vw,25px);font-variant-numeric:tabular-nums}
+.scenario-hint{border-top:1px solid rgba(145,181,225,.12);padding-top:9px}
+.yearly-playbook-grid{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:12px;align-items:start}
+.yearly-playbook .year-conflict-list,.yearly-playbook #details{min-width:0;max-height:none;overflow:visible;padding:clamp(12px,1.5vw,18px);border:1px solid var(--line);border-radius:14px;background:rgba(3,12,24,.48)}
+.year-conflict-list h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#b5c9e4;margin:0 0 12px}
+.yearly-playbook #conflictList{display:grid;gap:7px}
+.yearly-playbook #conflictList .card{margin:0}
+.yearly-playbook #details h3{font-size:clamp(20px,2vw,27px)}
+.yearly-playbook #details .playbook-section{margin-top:14px}
+.operations-section{display:block;padding:0 clamp(10px,1.6vw,20px) 14px}
+.operations-section .operations-list{max-height:none;overflow:visible}
+.operations-section .operations-list>h2{font-size:clamp(18px,2vw,24px);text-transform:none;letter-spacing:-.02em}
+@media(max-width:850px){.yearly-playbook{margin:0 8px;padding:12px;border-radius:15px}.yearly-playbook-grid{grid-template-columns:minmax(0,1fr)}.yearly-playbook .year-conflict-list,.yearly-playbook #details{padding:12px}.scenario-metrics{gap:6px}.scenario-metrics span{padding:8px}}
+@media(max-width:420px){.scenario-metrics{grid-template-columns:1fr}.scenario-metrics span{display:flex;align-items:center;justify-content:space-between;gap:10px}.scenario-metrics strong{font-size:20px}.yearly-playbook-heading h2{font-size:22px}}
