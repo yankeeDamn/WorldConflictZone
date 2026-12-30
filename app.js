@@ -146,31 +146,49 @@ function render() {
 
 function renderDetails() {
   const c = CONFLICTS[state.selected];
-  if (!c) { $('details').innerHTML = '<p class="empty">Select a conflict to see who was involved, why, and its timeline.</p>'; return; }
+  if (!c) {
+    $('details').innerHTML = '<div class="playbook-empty"><span class="eyebrow">HISTORICAL PLAYBOOK</span><p class="empty">Select a conflict from the list, globe, or 2D map to open its historical playbook.</p></div>';
+    return;
+  }
   const y = state.year, now = inYear(c, y);
   const earlier = c.timeline.filter(([d]) => +d.slice(0, 4) < y).pop();
+  const isActive = active(c, y);
   const thisYear = now.length
-    ? `<ul class="timeline">${now.map(([d, t]) => `<li class="on"><span>${fmtDate(d)}</span><span>${esc(t)}</span></li>`).join('')}</ul>`
-    : `<p class="empty">Conflict continuing. No dated milestone is recorded for ${y}.${earlier ? ` Previous milestone: ${fmtDate(earlier[0])}, ${esc(earlier[1])}.` : ''}</p>`;
+    ? `<ul class="timeline playbook-timeline">${now.map(([d, t]) => `<li class="on"><span>${fmtDate(d)}</span><span>${esc(t)}</span></li>`).join('')}</ul>`
+    : `<p class="empty playbook-note">${isActive ? `No dated milestone is recorded for ${y}.` : `This conflict was not active in ${y}.`}${earlier ? ` Previous milestone: ${fmtDate(earlier[0])}, ${esc(earlier[1])}.` : ''}</p>`;
+  const partyCards = (party, label, side) => `<section class="playbook-side ${side}"><span class="side-label">${label}</span><div class="party-tags">${party.map(name => `<span class="party-tag">${esc(name)}</span>`).join('')}</div></section>`;
   $('details').innerHTML = `
-    <p class="meta">${span(c)} · ${esc(c.region)} · ${esc(c.type)}</p>
-    <h3>${esc(c.name)}</h3>
-    <h4>What happened in ${y}</h4>${thisYear}
-    <h4>Who was involved</h4>
-    <div class="side"><b>Side A:</b> ${esc(c.a.join(', '))}</div>
-    <div class="side b"><b>Side B:</b> ${esc(c.b.join(', '))}</div>
-    <h4>Why it happened</h4><p>${esc(c.why)}</p>
-    <h4>Outcome</h4><p>${esc(c.outcome)}</p>
-    <h4>Full timeline</h4>
-    <ul class="timeline">${c.timeline.map(([d, t]) => {
-      const yr = +d.slice(0, 4);
-      const label = yr >= MIN ? `<button data-year="${yr}">${fmtDate(d)}</button>` : `<span>${fmtDate(d)}</span>`;
-      return `<li class="${yr === y ? 'on' : ''}">${label}<span>${esc(t)}</span></li>`;
-    }).join('')}</ul>
-    <h4>Further reading</h4>
-    <p><a href="https://en.wikipedia.org/w/index.php?search=${encodeURIComponent(c.name)}" target="_blank" rel="noopener noreferrer">Search Wikipedia for this conflict ↗</a></p>`;
+    <div class="playbook-topline"><span class="eyebrow">HISTORICAL PLAYBOOK</span><span class="playbook-status ${isActive ? 'is-active' : 'is-ended'}">${isActive ? 'Active in selected year' : 'Historical conflict'}</span></div>
+    <h3 class="playbook-title">${esc(c.name)}</h3>
+    <div class="playbook-meta"><span>${span(c)}</span><span>${esc(c.region)}</span><span>${esc(c.type)}</span></div>
+    <div class="playbook-year-focus"><div><span class="eyebrow">YEAR IN FOCUS</span><strong>${y}</strong></div><div class="playbook-focus-copy">${now.length ? `${now.length} recorded milestone${now.length === 1 ? '' : 's'} for this conflict in ${y}.` : `No dated milestone is indexed for this conflict in ${y}.`}</div></div>
+    <section class="playbook-section">
+      <h4><span class="playbook-step">01</span> Parties involved</h4>
+      <p class="playbook-intro">The sides below follow the atlas record; non-state groups and historical entities may not correspond directly to modern countries.</p>
+      <div class="playbook-sides">${partyCards(c.a, 'Side A · recorded parties', 'side-a')}${partyCards(c.b, 'Side B · recorded parties', 'side-b')}</div>
+    </section>
+    <section class="playbook-section">
+      <h4><span class="playbook-step">02</span> Why it happened</h4>
+      <p class="playbook-narrative">${esc(c.why)}</p>
+    </section>
+    <section class="playbook-section">
+      <h4><span class="playbook-step">03</span> Turning points</h4>
+      ${thisYear}
+      <ul class="timeline playbook-timeline">${c.timeline.map(([d, t]) => {
+        const yr = +d.slice(0, 4), focused = yr === y;
+        const label = yr >= MIN ? `<button data-year="${yr}" aria-label="Jump to ${yr}">${fmtDate(d)}</button>` : `<span>${fmtDate(d)}</span>`;
+        return `<li class="${focused ? 'on' : ''}">${label}<span>${esc(t)}</span></li>`;
+      }).join('')}</ul>
+    </section>
+    <section class="playbook-section playbook-aftermath">
+      <h4><span class="playbook-step">04</span> Outcome & aftermath</h4>
+      <p class="playbook-narrative">${esc(c.outcome)}</p>
+      <p class="playbook-caveat">Historical note: this is the outcome summary currently recorded in the atlas, not a complete account of every long-term consequence. Interpretations and responsibility may be disputed; check primary and scholarly sources before citing.</p>
+    </section>
+    <div class="playbook-footer"><span>Map key</span><span class="key-a">Side A</span><span class="key-b">Side B</span><span class="key-host">Conflict location</span><p>Selecting this playbook highlights the mapped parties and conflict location on both maps where modern-border matching is available.</p></div>
+    <h4 class="playbook-reading">Further reading</h4>
+    <p><a href="https://en.wikipedia.org/w/index.php?search=${encodeURIComponent(c.name)}" target="_blank" rel="noopener noreferrer">Search references for this conflict ↗</a></p>`;
 }
-
 function renderGlobe(list) {
   if (!globe) return;
   const c = CONFLICTS[state.selected];

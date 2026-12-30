@@ -70,6 +70,7 @@
     const escHtml = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
     return '<div class="atlas-popup"><b>'+escHtml(c.name)+'</b><small>'+c.start+'–'+(c.end == null ? 'ongoing' : c.end)+' · '+escHtml(c.type)+' · '+escHtml(c.region)+'</small>'+
       '<p>'+escHtml(c.a.join(', '))+' <b>→</b> '+escHtml(c.b.join(', '))+'</p>'+
+      '<button data-atlas-action="open-playbook" data-id="'+c.id+'">Open playbook</button> '+
       '<button data-atlas-action="compare" data-id="'+c.id+'">+ Compare</button> '+
       '<button data-atlas-action="initiator" data-id="'+c.id+'">Filter by Initiator</button> '+
       '<button data-atlas-action="year" data-year="'+c.start+'">Jump to Year</button></div>';
@@ -93,6 +94,14 @@
   }
   function refresh() {
     const list = current();
+    const selected = state.selected == null ? null : CONFLICTS.find(c => c.id === state.selected);
+    shapeLayer.setStyle(feature => {
+      const name = feature.properties.name;
+      if (selected?.shapesA?.has(name)) return { color: '#ff746e', weight: 1.8, fillColor: '#ff746e', fillOpacity: 0.28 };
+      if (selected?.shapesB?.has(name)) return { color: '#54bfff', weight: 1.8, fillColor: '#54bfff', fillOpacity: 0.28 };
+      if (selected?.host === name) return { color: '#ffd166', weight: 2.2, fillColor: '#ffd166', fillOpacity: 0.34 };
+      return { color: '#5d7fa2', weight: 0.45, fillColor: '#274361', fillOpacity: 0.025 };
+    });
     clusters.clearLayers(); markerLayer.clearLayers();
     const points = [];
     list.forEach(c => {
@@ -184,6 +193,7 @@
     const b=e.target.closest('[data-atlas-action]');
     if(!b) return;
     const id=Number(b.dataset.id), c=CONFLICTS.find(x=>x.id===id);
+    if(b.dataset.atlasAction==='open-playbook' && c && typeof select==='function') select(c.id,true);
     if(b.dataset.atlasAction==='compare' && c) {
       if(!selectedCompare.includes(id)) selectedCompare.push(id);
       byId('atlasCompareStatus').textContent='Compare list: '+selectedCompare.map(i=>CONFLICTS[i].name).join(' · ');
