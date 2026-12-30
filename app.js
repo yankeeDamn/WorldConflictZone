@@ -189,6 +189,7 @@ function renderHistoricalGallery(conflict, year) {
     <div class="historical-image-grid">${chosen.map(item => `<article class="historical-image-card">
       <a class="historical-image-open" href="${esc(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Open source record for ${esc(item.caption)}">
         <img src="${esc(item.imageUrl)}" alt="${esc(item.caption)}" loading="lazy" decoding="async">
+        <span class="historical-image-fallback" hidden>Image preview unavailable. Open the archive record to view the source.</span>
       </a>
       <div class="historical-image-copy">
         <span class="historical-image-date">${esc(item.dateLabel)}</span>
@@ -247,6 +248,15 @@ function renderDetails() {
     <div class="playbook-footer"><span>Map key</span><span class="key-a">Side A</span><span class="key-b">Side B</span><span class="key-host">Conflict location</span><p>Selecting this playbook highlights the mapped parties and conflict location on both maps where modern-border matching is available.</p></div>
     <h4 class="playbook-reading">Further reading</h4>
     <p><a href="https://en.wikipedia.org/w/index.php?search=${encodeURIComponent(c.name)}" target="_blank" rel="noopener noreferrer">Search references for this conflict ↗</a></p>`;
+  $('details').querySelectorAll('.historical-image-card img').forEach(img => {
+    img.addEventListener('error', () => {
+      const card = img.closest('.historical-image-card');
+      card?.classList.add('image-load-failed');
+      img.remove();
+      const fallback = card?.querySelector('.historical-image-fallback');
+      if (fallback) fallback.hidden = false;
+    }, { once: true });
+  });
 }
 function renderGlobe(list) {
   const c = CONFLICTS[state.selected];
