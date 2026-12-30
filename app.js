@@ -130,6 +130,16 @@ function render() {
   const started = list.filter(c => c.start === y).length, ended = list.filter(c => c.end === y).length;
   const ev = yearEvents();
   $('summary').textContent = `${list.length} active conflicts · ${started} began · ${ended} ended · ${ev.length} recorded operations`;
+  const scenario = $('yearScenarioSummary');
+  if (scenario) {
+    const names = list.slice(0, 4).map(c => esc(c.name));
+    const ops = ev.slice(0, 3).map(e => esc(e['Event / operation']));
+    const conflictText = list.length ? 'The atlas records ' + names.join(', ') + (list.length > 4 ? ' and ' + (list.length - 4) + ' more conflict records' : '') + ' as active in this year.' : 'No conflict records match this year and filter selection.';
+    const operationText = ev.length ? ' Indexed operations include ' + ops.join(', ') + (ev.length > 3 ? ' and ' + (ev.length - 3) + ' more records' : '') + '.' : ' No separate operation is indexed for this year under the current filters.';
+    scenario.innerHTML = '<div class="scenario-metrics"><span><strong>' + list.length + '</strong> active conflict records</span><span><strong>' + ev.length + '</strong> indexed operations</span><span><strong>' + started + ' / ' + ended + '</strong> started / ended</span></div><p><strong>' + y + ' in context:</strong> ' + conflictText + operationText + '</p><p class="scenario-hint">Choose a conflict below for its full historical playbook. The timeline marks recorded milestones for this year and preserves the conflict’s broader chronology.</p>';
+  }
+  const playbackBadge = $('playbackYearBadge');
+  if (playbackBadge) playbackBadge.textContent = 'Year in focus · ' + y;
 
   $('conflictList').innerHTML = list.map(c => {
     const now = inYear(c, y);
@@ -292,7 +302,7 @@ function setYear(y) {
 function stop() {
   clearInterval(state.play);
   state.play = null;
-  $('play').textContent = 'Play';
+  $('play').textContent = 'Play year by year';
 }
 
 function initGlobe() {
@@ -448,8 +458,8 @@ $('next').onclick = () => { stop(); setYear(state.year + 1); };
 $('play').onclick = () => {
   if (state.play) return stop();
   if (state.year === MAX) setYear(MIN);
-  $('play').textContent = 'Pause';
-  state.play = setInterval(() => state.year >= MAX ? stop() : setYear(state.year + 1), 1500);
+  $('play').textContent = 'Pause playback';
+  state.play = setInterval(() => state.year >= MAX ? stop() : setYear(state.year + 1), 4000);
 };
 $('conflictList').addEventListener('click', e => {
   const card = e.target.closest('[data-id]');
