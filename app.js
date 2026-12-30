@@ -174,7 +174,7 @@ function renderHistoricalGallery(conflict, year) {
   const images = HISTORICAL_IMAGES.filter(item => item.conflict === conflict.name);
   if (!images.length) {
     return `<section class="playbook-section historical-gallery-section">
-      <h4><span class="playbook-step">05</span> Historical photographs</h4>
+      <h4>Historical photographs</h4>
       <p class="historical-gallery-empty">No verified archival photographs have been curated for this conflict yet. Image coverage will expand as sources are reviewed.</p>
     </section>`;
   }
@@ -184,7 +184,7 @@ function renderHistoricalGallery(conflict, year) {
     ? `Photographs dated to ${year}.`
     : `Closest sourced archive image(s) for this conflict; they are dated separately and are not necessarily photographs of events in ${year}.`;
   return `<section class="playbook-section historical-gallery-section">
-    <h4><span class="playbook-step">05</span> Historical photographs</h4>
+    <h4>Historical photographs</h4>
     <p class="historical-gallery-intro">${yearNote} Open each source record for full cataloguing and rights information.</p>
     <div class="historical-image-grid">${chosen.map(item => `<article class="historical-image-card">
       <a class="historical-image-open" href="${esc(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Open source record for ${esc(item.caption)}">
