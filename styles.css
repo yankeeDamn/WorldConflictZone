@@ -349,3 +349,20 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
  .globe-counter{right:7px;bottom:48px;padding:6px 7px;font-size:9px}.globe-caveat{padding:8px 12px 10px}
 }
 @media(prefers-reduced-motion:reduce){.globe-scene:after{background:radial-gradient(ellipse at center,transparent 48%,rgba(2,8,18,.35) 100%)}}
+
+
+/* Responsive interactive year trend graph replaces the old micro-bar strip. */
+.year-graph-panel{margin:10px 0 5px;padding:10px 12px 7px;border:1px solid rgba(125,169,220,.17);border-radius:13px;background:linear-gradient(135deg,rgba(10,25,44,.92),rgba(4,13,25,.88))}
+.year-graph-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.year-graph-heading span:first-child{font-size:9px;font-weight:800;letter-spacing:.15em;color:#8fc8ff}
+#graphSummary{font-size:10px;color:#9fb6d2;font-variant-numeric:tabular-nums}
+#yearGraphWrap{position:relative;min-width:0}
+#yearGraph{display:block;width:100%;height:clamp(76px,11vw,112px);overflow:visible;cursor:crosshair;touch-action:pan-y}
+#yearGraphGrid line{stroke:rgba(143,180,225,.13);stroke-width:1;vector-effect:non-scaling-stroke}
+#yearGraphArea{fill:rgba(68,157,255,.12)}
+#yearGraphLine{fill:none;stroke:#66b7ff;stroke-width:2.6;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 4px rgba(69,161,255,.35))}
+#yearGraphPoints circle{fill:#8acaff;stroke:#061324;stroke-width:1.4;vector-effect:non-scaling-stroke}
+#yearGraphPoints circle.current{fill:#ffe09a;stroke:#fff0c5;stroke-width:2;filter:drop-shadow(0 0 5px rgba(255,209,102,.8))}
+#yearGraphCursor{stroke:#ffd166;stroke-width:1.2;stroke-dasharray:3 4;opacity:.9;pointer-events:none;vector-effect:non-scaling-stroke}
+.year-graph-axis{display:flex;justify-content:space-between;color:#7f96b2;font-size:9px;font-variant-numeric:tabular-nums;padding:0 1px}
+@media(max-width:640px){.year-graph-panel{margin:9px 0 6px;padding:9px 9px 6px}.year-graph-heading{align-items:flex-start;flex-direction:column;gap:2px}#yearGraph{height:82px}.year-graph-axis{font-size:10px}}

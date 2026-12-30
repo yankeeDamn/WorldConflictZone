@@ -23,7 +23,7 @@
     <button id="play" class="primary">Play</button>
     <span id="summary"></span>
   </div>
-  <div id="histogram" aria-label="Number of conflicts active in each year. Click a bar to jump to that year."></div>
+  <section class="year-graph-panel" aria-label="Historical conflict trend graph"><div class="year-graph-heading"><span>CONFLICT ACTIVITY TREND</span><span id="graphSummary">1900–2026 · active conflicts</span></div><div id="yearGraphWrap"><svg id="yearGraph" role="img" aria-label="Line graph of active conflicts by year. Tap or click the graph to select a year." viewBox="0 0 1000 150" preserveAspectRatio="none"><title>Active conflicts by year</title><g id="yearGraphGrid"></g><path id="yearGraphArea" d=""></path><path id="yearGraphLine" d=""></path><g id="yearGraphPoints"></g><line id="yearGraphCursor" x1="0" y1="10" x2="0" y2="122"></line></svg><div class="year-graph-axis"><span>1900</span><span>1950</span><span>2000</span><span>2026</span></div></div></section>
   <input id="year" type="range" min="1900" max="2026" value="2026" aria-label="Year">
   <div class="filters">
     <select id="region" aria-label="Region"><option value="">All regions</option></select>
