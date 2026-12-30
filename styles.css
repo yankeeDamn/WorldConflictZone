@@ -659,3 +659,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
   .historical-image-card img{height:180px;min-height:0}
 }
 @media(prefers-reduced-motion:reduce){.historical-image-card img{transition:none}.historical-image-open:hover img{transform:none}}
+
+.historical-image-fallback{padding:14px;color:var(--muted);font-size:11px;line-height:1.5}
+.historical-image-card.image-load-failed .historical-image-open{min-height:100px;align-items:center;justify-content:center}
+.historical-image-card.image-load-failed .historical-image-fallback{display:block}
