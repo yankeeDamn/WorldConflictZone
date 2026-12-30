@@ -42,9 +42,11 @@
   </section>
   <section class="mapCol">
     <section class="globe-shell" aria-label="3D conflict globe">
-      <div class="globe-toolbar"><div><span class="eyebrow">GLOBAL OVERVIEW</span><h2>3D Conflict Globe</h2><p>Explore active conflicts by year · Select a point for details</p></div><div class="globe-actions"><button id="globeRotate" type="button" aria-pressed="false">⟳ Auto-rotate</button><button id="globeHome" type="button">⌖ Reset view</button></div></div>
-      <div id="globe"></div>
-      <div class="globe-foot"><span><i class="status-dot"></i> Live selection</span><span>Drag to rotate · Scroll or pinch to zoom</span></div>
+      <div class="globe-toolbar"><div><span class="eyebrow">GLOBAL OVERVIEW · 1900–2026</span><h2>3D Conflict Globe</h2><p>Animated conflict activity · Select a glowing point for the historical playbook</p></div><div class="globe-actions"><button id="globeRotate" type="button" aria-pressed="false">⟳ Auto-rotate</button><button id="globeLinks" type="button" aria-pressed="true">⇄ Party links</button><button id="globeLabels" type="button" aria-pressed="true">Aa Labels</button><button id="globeHome" type="button">⌖ Reset view</button></div></div>
+      <div class="globe-scene"><div id="globe"></div><div id="globeLegend" class="globe-overlay" aria-hidden="true"><span><i class="legend-dot side-a-dot"></i>Side A</span><span><i class="legend-dot side-b-dot"></i>Side B</span><span><i class="legend-dot location-dot"></i>Conflict location</span></div><div id="globeCounter" class="globe-counter">Loading conflict activity…</div></div>
+      <section id="globeBrief" class="globe-brief" aria-live="polite"><span class="eyebrow">SELECTED CONFLICT</span><p>Choose a conflict point or a record from the list to inspect its parties, cause and aftermath.</p></section>
+      <div class="globe-foot"><span><i class="status-dot"></i> Year-synced · animated activity</span><span>Drag to rotate · Scroll or pinch to zoom</span></div>
+      <p class="globe-caveat">Party links are schematic visual associations, not verified attack routes. Locations are approximate; causes and outcomes reflect the atlas notes. See dated operation records and their source links below.</p>
     </section>
     <p class="legend"><i class="a"></i>Side A <i class="b"></i>Side B <i class="m"></i>Where it was fought · Borders are present-day</p>
     <section class="leaflet-panel" aria-label="Interactive conflict map">
