@@ -212,16 +212,6 @@
   byId('atlasRadiusSize').addEventListener('input',e=>{radiusMeters=Number(e.target.value)*1000;byId('atlasRadiusSize').nextElementSibling.textContent=e.target.value+' km';if(radius){radius.setRadius(radiusMeters);applyAreaFilter(radius.getLatLng(),radiusMeters);}});
   byId('atlasClearArea').addEventListener('click',()=>{setDrawMode('');areaFilter=null;timelineRange=null;byId('atlasAreaStatus').textContent='No area filter active';refresh();});
   ['year','search','region','type','country'].forEach(id=>byId(id).addEventListener(id==='year'?'input':'change',()=>{if(id==='year')timelineRange=null;lastFocusYear=null;refresh();}));
-  let suppressBarClick = false;
-  byId('histogram').addEventListener('click',e=>{if(suppressBarClick && e.target.tagName==='BUTTON'){e.preventDefault();e.stopPropagation();suppressBarClick=false;}},true);
-  byId('histogram').addEventListener('pointerdown',e=>{
-    if(e.target.tagName!=='BUTTON') return;
-    const hist=byId('histogram'), startX=e.clientX, bars=[...hist.children], start=bars.indexOf(e.target);
-    let end=start, selecting=true;
-    const move=ev=>{const el=document.elementFromPoint(ev.clientX,ev.clientY);if(el&&el.parentElement===hist&&el.tagName==='BUTTON'){end=bars.indexOf(el);bars.forEach((b,i)=>b.classList.toggle('range-selected',i>=Math.min(start,end)&&i<=Math.max(start,end)));}};
-    const up=()=>{if(!selecting)return;selecting=false;window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);const lo=minYear+Math.min(start,end),hi=minYear+Math.max(start,end);suppressBarClick=start!==end;timelineRange=[lo,hi];byId('year').value=lo;state.year=lo;byId('atlasAreaStatus').textContent='Timeline range selected: '+lo+'–'+hi+' · map shows conflicts overlapping this range';if(typeof setYear==='function')setYear(lo);refresh();};
-    window.addEventListener('pointermove',move);window.addEventListener('pointerup',up,{once:true});
-  });
   window.addEventListener('hashchange',()=>{
     const p=new URLSearchParams(location.hash.slice(1));
     if(p.has('year')) state.year=Math.max(minYear,Math.min(maxYear,Number(p.get('year'))||maxYear));

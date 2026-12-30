@@ -23,7 +23,7 @@
     <button id="play" class="primary">Play</button>
     <span id="summary"></span>
   </div>
-  <section class="year-graph-panel" aria-label="Historical conflict trend graph"><div class="year-graph-heading"><span>CONFLICT ACTIVITY TREND</span><span id="graphSummary">1900–2026 · active conflicts</span></div><div id="yearGraphWrap"><svg id="yearGraph" role="img" aria-label="Line graph of active conflicts by year. Tap or click the graph to select a year." viewBox="0 0 1000 150" preserveAspectRatio="none"><title>Active conflicts by year</title><g id="yearGraphGrid"></g><path id="yearGraphArea" d=""></path><path id="yearGraphLine" d=""></path><g id="yearGraphPoints"></g><line id="yearGraphCursor" x1="0" y1="10" x2="0" y2="122"></line></svg><div class="year-graph-axis"><span>1900</span><span>1950</span><span>2000</span><span>2026</span></div></div></section>
+  <section class="year-graph-panel" aria-label="Historical conflict trend graph"><div class="year-graph-heading"><span>CONFLICT ACTIVITY TREND</span><span id="graphSummary">1900–2026 · active conflicts</span></div><div id="yearGraphWrap"><svg id="yearGraph" role="img" aria-label="Line graph of active conflicts by year. Tap or click the graph to select a year." viewBox="0 0 1000 150" preserveAspectRatio="none"><title>Active conflicts by year</title><g id="yearGraphGrid"></g><rect id="yearGraphBand" y="12" height="110" width="0"></rect><path id="yearGraphArea" d=""></path><g id="yearGraphTypes"></g><path id="yearGraphLine" d=""></path><g id="yearGraphPoints"></g><line id="yearGraphCursor" x1="0" y1="10" x2="0" y2="122"></line></svg><div id="graphTip" hidden></div><div class="year-graph-axis"><span>1900</span><span>1932</span><span>1963</span><span>1995</span><span>2026</span></div></div><div id="graphLegend" class="graph-legend"></div></section>
   <input id="year" type="range" min="1900" max="2026" value="2026" aria-label="Year">
   <div class="filters">
     <select id="region" aria-label="Region"><option value="">All regions</option></select>
@@ -42,7 +42,7 @@
   </section>
   <section class="mapCol">
     <section class="globe-shell" aria-label="3D conflict globe">
-      <div class="globe-toolbar"><div><span class="eyebrow">GLOBAL OVERVIEW · 1900–2026</span><h2>3D Conflict Globe</h2><p>Animated conflict activity · Select a glowing point for the historical playbook</p></div><div class="globe-actions"><button id="globeRotate" type="button" aria-pressed="false">⟳ Auto-rotate</button><button id="globeLinks" type="button" aria-pressed="true">⇄ Party links</button><button id="globeLabels" type="button" aria-pressed="true">Aa Labels</button><button id="globeHome" type="button">⌖ Reset view</button></div></div>
+      <div class="globe-toolbar"><div><span class="eyebrow">GLOBAL OVERVIEW · 1900–2026</span><h2>3D Conflict Globe</h2><p>Animated conflict activity · Select a glowing point for the historical playbook</p></div><div class="globe-actions"><button id="globeRotate" type="button" aria-pressed="false">⟳ Auto-rotate</button><button id="globeLinks" type="button" aria-pressed="true">⇄ Party links</button><button id="globeAttacks" type="button" aria-pressed="true">➶ Attack arrows</button><button id="globeHeat" type="button" aria-pressed="false">▦ War heat</button><button id="globeFull" type="button">⛶ Full screen</button><button id="globeLabels" type="button" aria-pressed="true">Aa Labels</button><button id="globeHome" type="button">⌖ Reset view</button></div></div>
       <div class="globe-scene"><div id="globe"></div><div id="globeLegend" class="globe-overlay" aria-hidden="true"><span><i class="legend-dot side-a-dot"></i>Side A</span><span><i class="legend-dot side-b-dot"></i>Side B</span><span><i class="legend-dot location-dot"></i>Conflict location</span></div><div id="globeCounter" class="globe-counter">Loading conflict activity…</div></div>
       <section id="globeBrief" class="globe-brief" aria-live="polite"><span class="eyebrow">SELECTED CONFLICT</span><p>Choose a conflict point or a record from the list to inspect its parties, cause and aftermath.</p></section>
       <div class="globe-foot"><span><i class="status-dot"></i> Year-synced · animated activity</span><span>Drag to rotate · Scroll or pinch to zoom</span></div>
@@ -67,6 +67,14 @@
   <aside id="details" aria-live="polite"></aside>
 </main>
 
+<section id="rankings" class="rankings" aria-label="Country rankings">
+  <div class="rank-head"><h2>Countries and wars <span id="rankRange"></span></h2>
+    <select id="rankPeriod" aria-label="Ranking period"><option value="all">All years, 1900–2026</option><option value="upto">1900 to selected year</option><option value="decade">Selected decade</option><option value="year">Selected year only</option></select></div>
+  <p class="meta">Attack counts come from the atlas's 122 operation records, and war counts from its conflict list. Neither is complete, so read these as what the atlas records, not a measure of responsibility. Predecessor states are merged (for example, Soviet Union into Russia).</p>
+  <div id="rankBoards" class="rank-boards"></div>
+  <div id="rankDetail" class="rank-detail" aria-live="polite"></div>
+</section>
+
 <footer>Educational reference, not exhaustive. Summaries of causes are short and often disputed; verify with the linked reading before citing. Listing a side does not assign legal responsibility.</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js"></script>
@@ -77,5 +85,6 @@
 <script src="data/data.js"></script>
 <script src="app.js"></script>
 <script src="map-interactions.js"></script>
+<script src="insights.js"></script>
 </body>
 </html>

@@ -52,6 +52,8 @@ const state = { year: MAX, selected: null, play: null };
 let globe = null;
 let globeLinksOn = true;
 let globeLabelsOn = true;
+let globeAttacksOn = true;
+let globeHeatOn = false;
 const countryAnchors = new Map();
 COUNTRIES.features.forEach(feature => {
   const polygons = feature.geometry.type === 'Polygon'
@@ -221,8 +223,13 @@ function renderGlobe(list) {
     }
   }
   if (!globe) return;
+  const heat = globeHeatOn && window.Insights ? window.Insights.warHeat(state.year) : null;
+  const heatMax = heat ? Math.max(1, ...heat.values()) : 1;
+  $('globeLegend').hidden = !!heat;
+  if (heat && count) count.textContent = `War heat to ${state.year}: redder = more wars (max ${heatMax})`;
   globe.polygonCapColor(f => {
       const n = f.properties.name;
+      if (heat) return heat.has(n) ? `rgba(255,${Math.round(205 - 170 * Math.sqrt(heat.get(n) / heatMax))},70,.9)` : 'rgba(24,48,77,.68)';
       if (c?.shapesA.has(n)) return 'rgba(255,111,104,.88)';
       if (c?.shapesB.has(n)) return 'rgba(71,191,255,.88)';
       if (c?.host === n) return 'rgba(255,209,102,.88)';
@@ -230,6 +237,7 @@ function renderGlobe(list) {
     })
     .polygonAltitude(f => {
       const n = f.properties.name;
+      if (heat) return 0.004 + 0.05 * (heat.get(n) || 0) / heatMax;
       return c && (c.shapesA.has(n) || c.shapesB.has(n) || c.host === n) ? 0.018 : 0.004;
     })
     .pointsData(list.map(x => ({ lat: x.lat, lng: x.lng, id: x.id, label: x.name, on: x.id === state.selected, type: x.type, start: x.start, end: x.end })))
@@ -254,10 +262,12 @@ function renderGlobe(list) {
       startLat: item.anchor.lat, startLng: item.anchor.lng, endLat: c.lat, endLng: c.lng,
       side: item.side, party: item.name, conflict: c.name
     })) : [];
-  globe.arcsData(globeLinksOn ? partyLinks : [])
+  const attacks = globeAttacksOn && window.Insights ? window.Insights.attackArcs(state.year) : [];
+  globe.arcsData([...(globeLinksOn ? partyLinks : []), ...attacks])
+    .arcLabel(d => d.label || `${esc(d.party)} · ${esc(d.conflict)}`)
     .arcStartLat('startLat').arcStartLng('startLng').arcEndLat('endLat').arcEndLng('endLng')
-    .arcColor(d => d.side === 'a' ? ['rgba(255,116,110,.9)','rgba(255,116,110,.12)'] : ['rgba(84,191,255,.9)','rgba(84,191,255,.12)'])
-    .arcStroke(d => d.side === 'a' ? 0.7 : 0.55)
+    .arcColor(d => d.side === 'x' ? ['rgba(255,240,180,.95)','rgba(255,45,45,.95)'] : d.side === 'a' ? ['rgba(255,116,110,.9)','rgba(255,116,110,.12)'] : ['rgba(84,191,255,.9)','rgba(84,191,255,.12)'])
+    .arcStroke(d => d.side === 'x' ? 0.9 : d.side === 'a' ? 0.7 : 0.55)
     .arcAltitudeAutoScale(0.42).arcCurveResolution(48)
     .arcDashLength(0.38).arcDashGap(0.2).arcDashInitialGap(d => d.side === 'a' ? 0.1 : 0.55)
     .arcDashAnimateTime(d => d.side === 'a' ? 1600 : 2200);
@@ -330,6 +340,21 @@ function initGlobe() {
       $('globeLinks').setAttribute('aria-pressed', String(globeLinksOn));
       renderGlobe(CONFLICTS.filter(item => active(item, state.year) && matches(item)));
     });
+    const redraw = () => renderGlobe(CONFLICTS.filter(item => active(item, state.year) && matches(item)));
+    $('globeAttacks').addEventListener('click', () => {
+      globeAttacksOn = !globeAttacksOn;
+      $('globeAttacks').setAttribute('aria-pressed', String(globeAttacksOn));
+      redraw();
+    });
+    $('globeHeat').addEventListener('click', () => {
+      globeHeatOn = !globeHeatOn;
+      $('globeHeat').setAttribute('aria-pressed', String(globeHeatOn));
+      redraw();
+    });
+    $('globeFull').addEventListener('click', () => {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else document.querySelector('.globe-scene').requestFullscreen?.();
+    });
     $('globeLabels').addEventListener('click', () => {
       globeLabelsOn = !globeLabelsOn;
       $('globeLabels').setAttribute('aria-pressed', String(globeLabelsOn));
@@ -361,37 +386,59 @@ function fill(id, values) {
 fill('region', [...new Set(CONFLICTS.map(c => c.region))].sort());
 fill('type', [...new Set(CONFLICTS.map(c => c.type))].sort());
 fill('country', [...new Set(CONFLICTS.flatMap(c => [...c.shapesA, ...c.shapesB, c.host].filter(Boolean)))].sort());
+const TYPE_COLORS = { interstate: '#ff746e', civil: '#ffd166', independence: '#5fd7a3', intervention: '#c39bff' };
+const hiddenTypes = new Set();
+const GRAPH = { W: 1000, H: 150, left: 12, right: 12, top: 12, bottom: 28 };
+let graphData = null;
+const graphX = i => GRAPH.left + i * (GRAPH.W - GRAPH.left - GRAPH.right) / (MAX - MIN);
+
 function renderYearGraph() {
-  const svg = $('yearGraph');
-  if (!svg) return;
-  const W = 1000, H = 150, left = 12, right = 12, top = 12, bottom = 28;
-  const years = Array.from({length: MAX - MIN + 1}, (_, i) => MIN + i);
-  const values = years.map(year => CONFLICTS.filter(c => active(c, year) && matches(c)).length);
-  const max = Math.max(1, ...values);
-  const x = i => left + i * (W - left - right) / (years.length - 1);
-  const y = value => H - bottom - value / max * (H - top - bottom);
-  const points = values.map((v, i) => [x(i), y(v)]);
-  const line = points.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(2) + ',' + p[1].toFixed(2)).join(' ');
-  const area = line + ' L ' + x(years.length - 1) + ',' + (H-bottom) + ' L ' + x(0) + ',' + (H-bottom) + ' Z';
-  const grid = [0, .25, .5, .75, 1].map(r => {
-    const gy = H - bottom - r * (H - top - bottom);
-    return '<line x1="' + left + '" y1="' + gy + '" x2="' + (W-right) + '" y2="' + gy + '" />';
-  }).join('');
-  const currentIndex = state.year - MIN, cx = x(currentIndex);
-  $('yearGraphGrid').innerHTML = grid;
-  $('yearGraphArea').setAttribute('d', area);
-  $('yearGraphLine').setAttribute('d', line);
-  $('yearGraphPoints').innerHTML = points.map((p, i) =>
-    i % 4 === 0 || i === currentIndex
-      ? '<circle class="' + (i === currentIndex ? 'current' : '') + '" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (i === currentIndex ? 4.5 : 2) + '" data-year="' + years[i] + '"><title>' + years[i] + ': ' + values[i] + ' active conflicts</title></circle>'
-      : '').join('');
+  if (!$('yearGraph')) return;
+  const { W, H, left, right, top, bottom } = GRAPH;
+  const years = Array.from({ length: MAX - MIN + 1 }, (_, i) => MIN + i);
+  const lists = years.map(year => CONFLICTS.filter(c => active(c, year) && matches(c)));
+  const byType = Object.fromEntries(Object.keys(TYPE_COLORS).map(t => [t, lists.map(l => l.filter(c => c.type === t).length)]));
+  const total = lists.map(l => l.length);
+  const max = Math.max(1, ...total);
+  const py = v => H - bottom - v / max * (H - top - bottom);
+  const path = values => values.map((v, i) => (i ? 'L' : 'M') + graphX(i).toFixed(2) + ',' + py(v).toFixed(2)).join(' ');
+  graphData = { lists, byType, total };
+  $('yearGraphGrid').innerHTML = [0, .25, .5, .75, 1].map(r => `<line x1="${left}" y1="${py(r * max)}" x2="${W - right}" y2="${py(r * max)}" />`).join('');
+  $('yearGraphLine').setAttribute('d', path(total));
+  $('yearGraphArea').setAttribute('d', `${path(total)} L${graphX(MAX - MIN)},${H - bottom} L${graphX(0)},${H - bottom} Z`);
+  $('yearGraphTypes').innerHTML = Object.entries(byType).filter(([t]) => !hiddenTypes.has(t))
+    .map(([t, v]) => `<path d="${path(v)}" stroke="${TYPE_COLORS[t]}" />`).join('');
+  // Shade the years covered by the selected conflict.
+  const c = CONFLICTS[state.selected], band = $('yearGraphBand');
+  const from = c ? Math.max(MIN, c.start) - MIN : 0, to = c ? endOf(c) - MIN : 0;
+  band.setAttribute('x', c ? graphX(from) : 0);
+  band.setAttribute('width', c ? Math.max(4, graphX(to) - graphX(from)) : 0);
+  const i = state.year - MIN, cx = graphX(i);
+  // A zero-length stroke stays round although the SVG is stretched.
+  $('yearGraphPoints').innerHTML = `<path class="current" d="M${cx},${py(total[i])}h0.01" />`;
   $('yearGraphCursor').setAttribute('x1', cx); $('yearGraphCursor').setAttribute('x2', cx);
-  $('graphSummary').textContent = values[currentIndex] + ' active conflicts in ' + state.year + ' · tap graph to change year';
+  $('graphSummary').textContent = `${total[i]} active in ${state.year} · peak ${max}${c ? ` · shaded: ${c.name}` : ''}`;
+  $('graphLegend').innerHTML = '<span><i style="background:#66b7ff"></i>All conflicts</span>' + Object.entries(TYPE_COLORS)
+    .map(([t, col]) => `<button type="button" data-type="${t}" aria-pressed="${!hiddenTypes.has(t)}"><i style="background:${col}"></i>${t} ${byType[t][i]}</button>`).join('');
 }
-$('yearGraph').addEventListener('click', event => {
+function graphIndex(event) {
   const rect = $('yearGraph').getBoundingClientRect();
-  const ratio = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
-  stop(); setYear(MIN + Math.round(ratio * (MAX - MIN)));
+  const x = (event.clientX - rect.left) / rect.width * GRAPH.W;
+  return Math.max(0, Math.min(MAX - MIN, Math.round((x - GRAPH.left) / (GRAPH.W - GRAPH.left - GRAPH.right) * (MAX - MIN))));
+}
+$('yearGraph').addEventListener('click', event => { stop(); setYear(MIN + graphIndex(event)); });
+$('yearGraph').addEventListener('pointermove', event => {
+  const i = graphIndex(event), tip = $('graphTip'), began = graphData.lists[i].filter(c => c.start === MIN + i);
+  tip.innerHTML = `<b>${MIN + i}: ${graphData.total[i]} active</b>${began.length ? '<br>Began: ' + esc(began.map(c => c.name).join(', ')) : ''}`;
+  tip.hidden = false;
+  tip.style.left = Math.min(Math.max(0, i / (MAX - MIN) * 100), 72) + '%';
+});
+$('yearGraph').addEventListener('pointerleave', () => { $('graphTip').hidden = true; });
+$('graphLegend').addEventListener('click', event => {
+  const b = event.target.closest('[data-type]');
+  if (!b) return;
+  hiddenTypes[hiddenTypes.has(b.dataset.type) ? 'delete' : 'add'](b.dataset.type);
+  renderYearGraph();
 });
 ['search', 'region', 'type', 'country'].forEach(id => $(id).addEventListener('input', render));
 $('reset').onclick = () => { ['search', 'region', 'type', 'country'].forEach(id => $(id).value = ''); render(); };
