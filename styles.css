@@ -366,3 +366,35 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 #yearGraphCursor{stroke:#ffd166;stroke-width:1.2;stroke-dasharray:3 4;opacity:.9;pointer-events:none;vector-effect:non-scaling-stroke}
 .year-graph-axis{display:flex;justify-content:space-between;color:#7f96b2;font-size:9px;font-variant-numeric:tabular-nums;padding:0 1px}
 @media(max-width:640px){.year-graph-panel{margin:9px 0 6px;padding:9px 9px 6px}.year-graph-heading{align-items:flex-start;flex-direction:column;gap:2px}#yearGraph{height:82px}.year-graph-axis{font-size:10px}}
+
+/* Trend lines by type, war band and tooltip */
+#yearGraphTypes path{fill:none;stroke-width:1.4;vector-effect:non-scaling-stroke;stroke-linejoin:round;opacity:.9}
+#yearGraphBand{fill:rgba(255,209,102,.14)}
+#yearGraphPoints path.current{fill:none;stroke:#ffe09a;stroke-width:10;stroke-linecap:round;vector-effect:non-scaling-stroke}
+#yearGraph{height:clamp(120px,16vw,190px)}
+#graphTip{position:absolute;top:0;z-index:4;max-width:28%;min-width:150px;padding:6px 9px;border-radius:8px;background:rgba(3,10,20,.95);border:1px solid var(--line);font-size:11px;pointer-events:none}
+.graph-legend{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:5px;font-size:11px;color:#b5c9e1;text-transform:capitalize}
+.graph-legend button{padding:3px 8px;font-size:11px;text-transform:capitalize}
+.graph-legend button[aria-pressed=false]{opacity:.45}
+.graph-legend i{display:inline-block;width:14px;height:3px;margin-right:5px;vertical-align:middle}
+.globe-scene:fullscreen #globe{height:100vh}
+
+/* Country rankings */
+.rankings{margin:0 12px 12px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.rank-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.rank-head h2{font-size:17px;margin:0}
+.rank-boards,.rank-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rank-board h3{font-size:13px;margin:8px 0}
+.rank-board ol{list-style:none;margin:0;padding:0}
+.rank-board button{display:grid;grid-template-columns:minmax(90px,1fr) 1.2fr 30px;gap:8px;align-items:center;width:100%;margin-bottom:4px;text-align:left;font-size:12px}
+.rank-board button[aria-pressed=true]{border-color:var(--gold)}
+.rank-board b{text-align:right}
+.rank-bar{height:8px;background:#0b1929;border-radius:4px;overflow:hidden}
+.rank-bar i{display:block;height:100%;background:#ff746e}
+.tgt .rank-bar i{background:#54bfff}.war .rank-bar i{background:#ffd166}
+.rank-detail{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+.rank-detail ul{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto;font-size:12px}
+.rank-detail li{margin-bottom:5px}
+.rank-detail li button{padding:1px 6px;font-size:11px}
+@media(max-width:900px){.rank-boards,.rank-cols{grid-template-columns:1fr}.rankings{margin:0 8px 8px}#graphTip{max-width:70%}}
+.globe-overlay[hidden]{display:none}
