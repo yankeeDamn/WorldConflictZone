@@ -440,3 +440,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 @media(max-width:800px){.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.situation-columns,.analytics-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.analytics-dashboard{margin:10px;padding:12px;border-radius:14px}.metric-grid{gap:7px}.metric-card{padding:10px}.metric-card strong{font-size:25px}.snapshot-badge{white-space:normal}.recent-operation{padding:9px}}
 @media(prefers-reduced-motion:reduce){.bar-track i{transition:none}}
+
+.source-checks{display:grid;gap:5px;margin-top:10px;padding:11px;border:1px solid rgba(145,181,225,.14);border-radius:10px;background:rgba(7,17,31,.46)}
+.source-checks strong{font-size:11px;color:#dceaff}
+.source-checks p{margin:0 0 3px;color:var(--muted);font-size:10px;line-height:1.5}
+.source-checks a{font-size:11px;font-weight:650}
