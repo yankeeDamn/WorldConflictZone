@@ -43,3 +43,7 @@ The validator checks required fields, year indexes, duplicate year/title pairs, 
 - Many conflict-years have no dated milestone; the app says so rather than inventing one.
 - Causes are condensed and often disputed. Start and end years vary between historians.
 - Borders: Natural Earth via [world-atlas](https://github.com/topojson/world-atlas).
+
+## Timeline sources
+
+`data/src/sourced/` holds timeline entries with source links, mostly for 2000–2026. Format: `date text | https://url` under `@Conflict name`. Run `python3 tools/build.py` after editing. Entries shown as "no source yet" were written without one. Sourced entries were collected from page summaries and, in some cases, search headlines, and have not been independently spot-checked.

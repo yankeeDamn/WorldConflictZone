@@ -23,11 +23,30 @@ for path in sorted(glob.glob(os.path.join(src, "conflicts-*.txt"))):
                 c["timeline"].append([m[1], m[2]])
         missing = [k for k in ("a", "b", "why", "outcome") if k not in c]
         if missing or not c["timeline"]: sys.exit(f"{name}: missing {missing or 'timeline'}")
-        for d, _ in c["timeline"]:
+        for d, *_ in c["timeline"]:
             y = int(d[:4])
             if y < c["start"] or (c["end"] and y > c["end"] and "independence" not in _ and "peace" not in _.lower()):
                 print(f"note: {name}: {d} is outside {c['start']}-{c['end']}")
         conflicts.append(c)
+# Sourced entries: [date, text, url]. They are added to the timeline; an unsourced
+# entry is dropped only when a sourced one has the same full (day-level) date.
+by_name = {c["name"]: c for c in conflicts}
+sourced = {}
+for path in sorted(glob.glob(os.path.join(src, "sourced", "*.txt"))):
+    name = None
+    with open(path, encoding="utf-8") as f:
+        for line in filter(None, map(str.strip, f)):
+            if line.startswith("@"):
+                name = line[1:].split("  (")[0]
+                if name not in by_name: sys.exit(f"{path}: unknown conflict {name}")
+                continue
+            m = re.match(r"(\d{4}(?:-\d\d){0,2}) (.+?) \| (https://\S+)$", line)
+            if not m or not name: sys.exit(f"{path}: bad line: {line}")
+            sourced.setdefault(name, []).append([m[1], m[2], m[3]])
+for name, entries in sourced.items():
+    days = {e[0] for e in entries if len(e[0]) == 10}
+    kept = [e for e in by_name[name]["timeline"] if e[0] not in days]
+    by_name[name]["timeline"] = sorted(kept + entries, key=lambda e: e[0])
 conflicts.sort(key=lambda c: (c["start"], c["name"]))
 with open(os.path.join(src, "events.json"), encoding="utf-8") as f:
     events = json.load(f)
@@ -41,6 +60,6 @@ detail = total = 0
 for c in conflicts:
     for y in range(max(c["start"], 1900), (c["end"] or 2026) + 1):
         total += 1
-        detail += any(int(d[:4]) == y for d, _ in c["timeline"])
+        detail += any(int(d[:4]) == y for d, *_ in c["timeline"])
 print(f"{len(conflicts)} conflicts, {len(events)} incidents, empty years: {empty}, "
       f"conflict-years with a dated milestone: {detail}/{total}")

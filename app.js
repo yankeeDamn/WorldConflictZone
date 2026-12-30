@@ -44,7 +44,7 @@ CONFLICTS.forEach((c, i) => {
   c.shapesA = new Set(c.a.flatMap(shapesFor));
   c.shapesB = new Set(c.b.flatMap(shapesFor));
   c.host = c.region === 'Global' ? undefined : countryAt(c.lng, c.lat);
-  c.text = [c.name, c.type, c.region, c.why, c.outcome, ...c.a, ...c.b, ...c.timeline.flat()].join(' ').toLowerCase();
+  c.text = [c.name, c.type, c.region, c.why, c.outcome, ...c.a, ...c.b, ...c.timeline.map(([d, t]) => d + ' ' + t)].join(' ').toLowerCase();
 });
 EVENTS.forEach(e => { e.text = Object.values(e).join(' ').toLowerCase(); });
 
@@ -78,6 +78,11 @@ const endOf = c => c.end ?? MAX;
 const active = (c, y) => c.start <= y && y <= endOf(c);
 const span = c => c.end === null ? `${c.start}–ongoing` : c.start === c.end ? `${c.start}` : `${c.start}–${c.end}`;
 const inYear = (c, y) => c.timeline.filter(([d]) => +d.slice(0, 4) === y);
+
+// Source link for a timeline entry; unsourced entries are labelled as such.
+const cite = url => url && url.startsWith('https://')
+  ? ` <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(sourceHost(url))} ↗</a>`
+  : ' <small class="unsourced">no source yet</small>';
 
 function fmtDate(d) {
   const [y, m, day] = d.split('-').map(Number);
@@ -180,7 +185,7 @@ function renderDetails() {
   const earlier = c.timeline.filter(([d]) => +d.slice(0, 4) < y).pop();
   const isActive = active(c, y);
   const thisYear = now.length
-    ? `<ul class="timeline playbook-timeline">${now.map(([d, t]) => `<li class="on"><span>${fmtDate(d)}</span><span>${esc(t)}</span></li>`).join('')}</ul>`
+    ? `<ul class="timeline playbook-timeline">${now.map(([d, t, u]) => `<li class="on"><span>${fmtDate(d)}</span><span>${esc(t)}${cite(u)}</span></li>`).join('')}</ul>`
     : `<p class="empty playbook-note">${isActive ? `No dated milestone is recorded for ${y}.` : `This conflict was not active in ${y}.`}${earlier ? ` Previous milestone: ${fmtDate(earlier[0])}, ${esc(earlier[1])}.` : ''}</p>`;
   const partyCards = (party, label, side) => `<section class="playbook-side ${side}"><span class="side-label">${label}</span><div class="party-tags">${party.map(name => `<span class="party-tag">${esc(name)}</span>`).join('')}</div></section>`;
   $('details').innerHTML = `
@@ -200,10 +205,10 @@ function renderDetails() {
     <section class="playbook-section">
       <h4><span class="playbook-step">03</span> Turning points</h4>
       ${thisYear}
-      <ul class="timeline playbook-timeline">${c.timeline.map(([d, t]) => {
+      <ul class="timeline playbook-timeline">${c.timeline.map(([d, t, u]) => {
         const yr = +d.slice(0, 4), focused = yr === y;
         const label = yr >= MIN ? `<button data-year="${yr}" aria-label="Jump to ${yr}">${fmtDate(d)}</button>` : `<span>${fmtDate(d)}</span>`;
-        return `<li class="${focused ? 'on' : ''}">${label}<span>${esc(t)}</span></li>`;
+        return `<li class="${focused ? 'on' : ''}">${label}<span>${esc(t)}${cite(u)}</span></li>`;
       }).join('')}</ul>
     </section>
     <section class="playbook-section playbook-aftermath">
