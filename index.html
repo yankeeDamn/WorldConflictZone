@@ -45,6 +45,18 @@
 </section>
 </section>
 
+<section id="yearlyPlaybook" class="yearly-playbook" aria-label="Year-by-year conflict scenario and historical playbooks">
+  <div class="yearly-playbook-heading">
+    <div><span class="eyebrow">YEAR-BY-YEAR DOCUMENTATION</span><h2>Conflicts active in <span class="y">2026</span></h2><p>Press Play year by year to follow the atlas timeline. Select any conflict to read its parties, causes, turning points and aftermath.</p></div>
+    <span id="playbackYearBadge" class="snapshot-badge">Year in focus · 2026</span>
+  </div>
+  <div id="yearScenarioSummary" class="year-scenario-summary" aria-live="polite">Loading the selected year scenario…</div>
+  <div class="yearly-playbook-grid">
+    <section class="list year-conflict-list" aria-label="Conflicts active in the selected year"><h2>Conflicts active in <span class="y">2026</span></h2><div id="conflictList"></div></section>
+    <aside id="details" aria-live="polite" aria-label="Historical playbook for selected conflict"></aside>
+  </div>
+</section>
+
 <section id="situationDashboard" class="analytics-dashboard" aria-label="Current situation and historical analytics">
   <div class="dashboard-heading">
     <div><span class="eyebrow">AT A GLANCE</span><h2>Conflict situation &amp; analytics</h2><p>Understand the atlas snapshot first, then explore patterns across the historical record.</p></div>
@@ -88,14 +100,12 @@
   </section>
 </section>
 
-<main>
-  <section class="list">
-    <h2>Conflicts active in <span class="y"></span></h2>
-    <div id="conflictList"></div>
+<main class="operations-section">
+  <section class="list operations-list">
     <h2>Recorded attacks and operations in <span class="y"></span></h2>
+    <p class="meta">Year-filtered event records with dates, context and source links. An empty list means no separate incident is indexed for this year, not that no action occurred.</p>
     <div id="eventList"></div>
   </section>
-  <aside id="details" aria-live="polite"></aside>
 </main>
 
 <section id="rankings" class="rankings" aria-label="Country rankings">
