@@ -32,6 +32,8 @@
     const ended = conflicts.filter(c => c.end === year).length;
     el('dashboardYearBadge').textContent = 'Atlas snapshot · ' + year;
     el('situationDate').textContent = 'Selected year: ' + year;
+    const summary = el('situationSummary');
+    if (summary) summary.textContent = 'For ' + year + ', the current filters match ' + fmtCount(conflicts.length) + ' conflict records and ' + fmtCount(operations.length) + ' separately indexed operations. These counts describe the atlas dataset, not verified real-time conditions.';
     el('situationMetrics').innerHTML = [
       ['Conflicts active', conflicts.length, 'Records spanning ' + year],
       ['Operations indexed', operations.length, 'Separately indexed event records'],
